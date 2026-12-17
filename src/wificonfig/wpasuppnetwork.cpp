@@ -1,0 +1,106 @@
+#include "wpasuppnetwork.h"
+
+WpaSuppNetwork::WpaSuppNetwork(int id, QString ssid, QString bssid, int priority, bool enabled, bool current, bool protectedd) :
+    Id(id), Ssid(ssid), Bssid(bssid), Priority(priority), Enabled(enabled), Current(current), Protected(protectedd), Key(QString()), Security(QString())
+{
+}
+
+void WpaSuppNetwork::IncreasePriority()
+{
+    Priority++;
+}
+
+void WpaSuppNetwork::DecreasePriority()
+{
+    Priority--;
+}
+
+void WpaSuppNetwork::Enable()
+{
+    Enabled = true;
+}
+
+void WpaSuppNetwork::Disable()
+{
+    Enabled = false;
+}
+
+const QString &WpaSuppNetwork::GetSsid() const
+{
+    return Ssid;
+}
+
+const QString &WpaSuppNetwork::GetBssid() const
+{
+    return Bssid;
+}
+
+void WpaSuppNetwork::SetSsid(const QString &ssid)
+{
+    Ssid = ssid;
+}
+
+void WpaSuppNetwork::SetBssid(const QString &bssid)
+{
+    Bssid = bssid;
+}
+
+int WpaSuppNetwork::GetPriority() const
+{
+    return Priority;
+}
+
+void WpaSuppNetwork::SetPriority(int priority)
+{
+    Priority = priority;
+}
+
+bool WpaSuppNetwork::IsEnabled() const
+{
+    return Enabled;
+}
+
+bool WpaSuppNetwork::IsCurrent() const
+{
+    return Current;
+}
+
+bool WpaSuppNetwork::IsProtected() const
+{
+    return Protected;
+}
+
+int WpaSuppNetwork::GetId() const
+{
+    return Id;
+}
+
+const QString WpaSuppNetwork::GetKey() const
+{
+    return Key;
+}
+
+void WpaSuppNetwork::SetKey(const QString& new_key)
+{
+    Key = new_key;
+}
+
+QString WpaSuppNetwork::GetSecurity() const
+{
+    return Security;
+}
+
+void WpaSuppNetwork::SetSecurity(const QString &security)
+{
+    Security = security;
+}
+
+void WpaSuppNetwork::SetId(int id)
+{
+    Id = id;
+}
+
+bool operator < (const std::shared_ptr<WpaSuppNetwork> net1, const std::shared_ptr<WpaSuppNetwork> net2)
+{
+    return (net1->GetPriority() < net2->GetPriority());
+}

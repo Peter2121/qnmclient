@@ -1,0 +1,423 @@
+
+----------------------------------------------------------------------------
+Subject: LinuxKPI/iwlwifi and iwx (9560 / QuZ, fw 77): hw scans return
+         (almost) no results; RSSI overflow; active scan without SSIDs
+         becomes passive; switching networks with wpa_supplicant fails
+         (scan cache flushed on INIT, scan request flags truncated)
+----------------------------------------------------------------------------
+
+Hello,
+
+I use FreeBSD 15.1 on my work laptop. Right now I'm debugging applications
+from two of my current projects:
+- nmdaemon (network manager daemon) https://github.com/Peter2121/nmdaemon
+- pc-networkmanager (Qt based network manager client, fork of an old PCBSD tool) https://github.com/Peter2121/pc-networkmanager
+
+During the debugs I have many troubles with associations and with scans.
+I asked Claude for some help, we prepared this report together.
+Some evident bugs are found, some directions are to explore.
+All tests were performed on FreeBSD 15.1 as I have no possibility to reinstall
+the OS on my main laptop, though it seems that the code involved is
+unchanged on main, stable/15 and releng/15.2 (see "Status on 15.2,
+stable/15 and main").
+
+On this laptop with an Intel Wireless-AC 9560 (CNVi), I see scans
+that return almost no results through iwlwifi/LinuxKPI, while the native
+iwx(4) driver on the same hardware, in the same place, finds the networks
+every time while associated. While investigating I also found an RSSI
+overflow in LinuxKPI and a mismatch between net80211's and cfg80211's meaning
+of "active scan without SSIDs". Finally, switching wpa_supplicant from one
+configured network to another fails on the first attempt with both drivers,
+because of how net80211 handles the scan cache and scan requests in INIT
+(points 5-7). Details, traces and a proposed patch for points 2 and 3 are
+below.
+
+Environment
+-----------
+- FreeBSD 15.1-RELEASE-p1 (GENERIC, freebsd-update). Source tree for the
+  analysis: releng/15.1 at release/15.1.0-p7. The last changes to
+  linux_80211.c and sys/contrib/dev/iwlwifi on that branch are from
+  2026-04, so they are the same as the running -p1 code.
+- Hardware: pci0:0:20:3 vendor 0x8086 device 0x02f0 subvendor 0x8086
+  subdevice 0x0034 ("400 Series Chipset Family On-Package CNVi WiFi").
+  iwlwifi: "Intel(R) Wireless-AC 9560 160MHz", RF JF, rfid=0x105110.
+  iwx(4) attaches the same device as "Wi-Fi 6 AX201".
+- Firmware: iwlwifi-QuZ-a0-jf-b0-77.ucode (77.f39cc7f9.0, op_mode iwlmvm),
+  from wifi-firmware-iwlwifi-kmod-22000-20260410. Also tested with the newer
+  upstream build 77.8dbafb52.0 (point 8): no change.
+- wpa_supplicant 2.12 (port), -D bsd.
+- regdomain FCC / country US (default; the machine is used in France) for
+  points 1-7; ETSI / country FR for point 8.
+- Access points: one dual-band AP next to the PC (2.4 GHz ch 6 and 5 GHz
+  ch 40, VHT80, received at about -26..-33 dBm), and a second AP farther
+  away (about -68..-77 dBm). Beacon interval 120 TU on all of them.
+
+1. iwlwifi driver: hardware scans return almost no beacons / probe responses
+----------------------------------------------------------------------------
+Symptom: wpa_supplicant's scan results contain only the BSS the station is
+associated with. Other networks (including the 2.4 GHz network of the same AP,
+a few metres away) are missing. Unassociated, wpa_supplicant scanned in a loop
+and found nothing to connect to.
+
+Evidence:
+- net80211 counters (wlanstats), one boot: 328 "active scans started", but
+  only about 30 "rx management frames" and 17 "rx beacon frames" in total.
+  During one active wpa_supplicant scan the management-frame counter did not
+  change at all.
+- LinuxKPI trace (compat.linuxkpi.80211.debug=0xc0) for an active scan while
+  associated on ch 40 (traces/01-*):
+    lkpi_ic_scan_start: ... Channel List (nchan=20): 36 40 44 48 149 153 157
+        161 165 1 2 3 4 5 6 7 8 9 10 11
+    lkpi_ic_scan_start: Starting HW_SCAN: scan_flags 3<RUNING,HW>, ie_len 96,
+        n_ssids 1, n_chan 20, common_ie_len 0 [44, 52]
+    linuxkpi_ieee80211_scan_completed: ... aborted 0
+  Between start and completion, linuxkpi_ieee80211_rx() received 70 frames,
+  all on 5200 MHz (data frames from the associated AP). There were no beacons
+  or probe responses from any other channel.
+- iwlwifi scan debug (compat.linuxkpi.iwlwifi_debug=0x101000, traces/02-*):
+    iwl_mvm_scan_umac_fill_general_p_v12: General: flags=0xc2, flags2=0x0
+    _iwl_mvm_single_scan_start: Scan request send success: type=1, uid=0
+    iwl_mvm_rx_umac_scan_complete_notif: Scan completed: uid=0 type=1,
+        status=completed, EBS=inactive        (later scans: EBS=successful)
+  The scans take about 0.5-0.75 s. Several "Sending UMAC scan config" messages
+  appear between consecutive scans.
+- Unassociated (after ifconfig wlan0 down/up, traces/03-*): during about 30 s
+  of repeated scans, exactly one beacon was delivered (the 2.4 GHz AP on ch 6,
+  received while scanning ch 7, then dropped by net80211 as off-channel).
+- Recreating the vap ("service netif restart wlan0") did not obviously help.
+  The first scan of the new vap gave 6 management frames, and its results
+  contained only the AP it associated to. Only this one scan was measured.
+- Comparison: after kldunload if_iwlwifi, iwx(4) attached the same device.
+  With wlan0 on iwx0, each active scan (wpa_cli scan) gave 64-66 management
+  frames, and both networks of the nearby AP were found every time.
+- On other days with the same setup, iwlwifi scans did return 5-7 networks
+  per scan. The problem seems to appear after some time, or in some state.
+  The days with almost empty results were days when the station was
+  associated on 5 GHz (ch 40, VHT80), but the unassociated test above shows it
+  is not limited to that.
+
+I can provide more traces (e.g. with D80211_TRACE_RX or other iwlwifi debug
+bits) if someone tells me what is useful.
+
+2. iwlwifi: incorrect signal strength for nearest AP networks
+----------------------------------------------------
+The most probable reason is RSSI overflow in lkpi_convert_rx_status()
+
+sys/compat/linuxkpi/common/src/linux_80211.c, lkpi_convert_rx_status():
+
+    rssi = rx_status->signal;          /* uint8_t rssi */
+    rssi -= rx_stats->c_nf;            /* c_nf = -96 */
+    rx_stats->c_rssi = rssi * 2;       /* int8_t c_rssi */
+
+struct ieee80211_rx_stats.c_rssi is int8_t (in .5 dB units), so every signal
+stronger than about -32.5 dBm (SNR > 63.5 dB with the fixed -96 dBm noise
+floor) wraps to a negative value. Example from the trace: signal -26 dBm ->
+SNR 70 -> 140 -> stored as -116. IEEE80211_RSSI_LPF() ignores samples below
+-20, so such frames never enter the average. The node and the scan entries
+keep an RSSI of about 0.
+
+Effect: the closer an AP is, the weaker it appears.
+- wlanstats for the associated link showed "current rssi 0.5", "current
+  signal -95.5 dBm" while the frames arrived at -26 dBm.
+- Scan results show the nearby AP at noise level, while the far AP has
+  correct values. wpa_supplicant's roaming decisions use these values.
+
+The opposite case also exists: a signal below the noise floor, e.g. S8_MIN,
+which iwlwifi reports when it has no energy values, wraps through the uint8_t
+to a large positive value.
+
+A possible fix (see the patch attached) keeps the SNR within 0...63 before the multiplication.
+
+3. iwlwifi: 'ifconfig wlan0 scan' misses networks
+-------------------------------------------------
+The most probable reason is that active scan without SSIDs becomes a passive scan with hw_scan.
+
+net80211 sends broadcast probe requests itself for an IEEE80211_SCAN_ACTIVE
+scan unless IEEE80211_SCAN_NOBCAST is set, also when the SSID list is empty
+(e.g. "ifconfig wlan0 scan", or an IEEE80211_IOC_SCAN_REQ with sr_nssid = 0).
+
+With hw_scan, lkpi_ic_scan_start() passes the list unchanged
+(req.n_ssids = ss->ss_nssid). iwlwifi then follows the cfg80211 convention,
+where n_ssids == 0 means passive (mvm/scan.c:
+IWL_UMAC_SCAN_GEN_FLAGS_V2_FORCE_PASSIVE). An "active" net80211 scan without
+SSIDs is therefore a passive scan on every channel.
+
+With iwlwifi's passive dwell of 110 ms (44 ms per fragment while associated)
+and APs with a 120 TU (about 123 ms) beacon interval, such scans miss APs
+regularly. wpa_supplicant is not affected: driver_bsd passes a zero-length
+SSID.
+
+A possible fix (see the patch attached) adds a zero-length (wildcard) SSID for active scans
+without IEEE80211_SCAN_NOBCAST, unless the list already contains one and if
+max_scan_ssids allows.
+
+4. Other observations (no patches proposed)
+-------------------------------------------
+- linuxkpi_regulatory_set_wiphy_regd_sync() is a stub (TODO(), "XXX-BZ finish
+  the rest"). With LAR, iwlwifi initializes all channels with flags = 0
+  (iwl-nvm-parse.c) and relies on cfg80211 applying the regdomain the firmware
+  reports. On FreeBSD those rules never reach the channel flags. I don't know
+  whether this matters for problem 1.
+- Possible race (not confirmed): received frames are queued (lhw->rxq) and
+  passed to net80211 from taskqueue_thread. The scan end
+  (linuxkpi_ieee80211_scan_completed -> ieee80211_scan_done) clears
+  IEEE80211_F_SCAN independently. Beacons/probe responses still in the queue
+  at that moment reach sta_recv_mgmt() outside a scan and are discarded,
+  unless they come from the associated AP. Since the channel list starts with
+  5 GHz, this would mostly affect the last (2.4 GHz) channels.
+- The value written to *rssip (used for the radiotap header,
+  wr_dbm_antsignal) is the SNR, not the signal in dBm.
+
+5. Switching to another network: first connect attempt always fails
+-------------------------------------------------------------------
+The most probable reason is that the first associate is discarded because
+the INIT transition started by the deauth is still pending;
+the retry fails because entering INIT flushed the scan cache.
+
+Setup: iwx(4), wpa_supplicant 2.12 (port, -D bsd), connected to one network,
+switching to another configured network that is in range (wpa_cli: raise its
+priority, then REASSOCIATE). The first association attempt always fails:
+
+  wpa_supplicant: CTRL-EVENT-DISCONNECTED bssid=<old AP> reason=3 locally_generated=1
+  wpa_supplicant: Trying to associate with <new AP> (SSID='...')
+  wpa_supplicant: CTRL-EVENT-DISCONNECTED bssid=<new AP> reason=0
+  wpa_supplicant: Trying to associate with <new AP> (SSID='...')
+  wpa_supplicant: ioctl[SIOCS80211, op=21, val=0, arg_len=42]: No such file or directory
+  wpa_supplicant: Association request to the driver failed
+  (5 s later) Authentication with <new AP> timed out. -> BSSID ignored 10 s, then 60 s
+
+Kernel trace (wlandebug +scan+state, traces/04-* and 05-*):
+
+  [old AP] station deauth via MLME (reason: 3 ...)
+  ieee80211_new_state_locked: RUN -> INIT (arg 3)
+  [new AP] station assoc via MLME
+  ieee80211_new_state_locked:2740: RUN -> AUTH (INIT) transition discarded
+  sta_newstate: RUN -> INIT (3)
+  ieee80211_scan_flush
+
+What happens:
+- wpa_supplicant deauthenticates the current AP itself before associating
+  with a different configured network (wpa_supplicant/events.c,
+  wpas_select_network_from_last_scan(): ssid != current_ssid &&
+  wpa_state >= WPA_AUTHENTICATING -> wpa_supplicant_deauthenticate()).
+  The same happens with an explicit "DISCONNECT" followed by "REASSOCIATE".
+- net80211 handles the MLME deauth of a station by moving to INIT
+  (ieee80211_ioctl.c, setmlme_common(): ieee80211_new_state(vap,
+  IEEE80211_S_INIT, reason)). That transition runs asynchronously, so the
+  first MLME associate that follows is discarded ("RUN -> AUTH (INIT)
+  transition discarded"), and its leave notification
+  (ieee80211_notify_node_leave() -> RTM_IEEE80211_DISASSOC) reaches
+  wpa_supplicant as a disconnection of the new attempt (reason=0).
+- Entering INIT flushes the scan cache (ieee80211_proto.c,
+  ieee80211_newstate_cb(): ieee80211_scan_flush(vap), commented "Flush the
+  scan cache if we did the last scan (XXX?)").
+- An MLME associate in station mode only works for a BSS in the scan cache:
+  setmlme_assoc_sta() looks it up with ieee80211_scan_iterate() and returns
+  ENOENT otherwise. wpa_supplicant picks the BSS from its own BSS table,
+  which is still filled, so the retry fails with ENOENT.
+
+Possible fixes: don't flush the scan cache when a station goes to INIT through
+an MLME deauth/disassoc; or let setmlme_assoc_sta() look for a BSS missing
+from the cache with a scan for the requested SSID/BSSID (as
+setmlme_assoc_adhoc() does with a scan request) instead of returning ENOENT.
+Recovering would need a new scan, but... see points 6 and 7.
+
+6. A scan requested in INIT doesn't start (within 60 s of the previous scan)
+----------------------------------------------------------------------------
+The most probable reason is that scan requests made in INIT lose IEEE80211_IOC_SCAN_FLUSH / _CHECK
+
+ieee80211_scanreq() stores a request made while the vap is in INIT:
+
+    vap->iv_scanreq_flags = sr->sr_flags;          /* ieee80211_ioctl.c */
+
+but iv_scanreq_flags is a uint16_t (ieee80211_var.h), while sr_flags is an
+int, and IEEE80211_IOC_SCAN_FLUSH (0x10000) and IEEE80211_IOC_SCAN_CHECK
+(0x20000) don't fit. Trace (traces/04-*): a request with flags 0x10013
+(ACTIVE|NOPICK|ONCE|FLUSH) made in INIT:
+
+  ieee80211_scanreq: vap ... iv_state 0 (INIT) flags 0x10013 ... nssid 1
+  sta_newstate: INIT -> SCAN (0)
+  cache hot; ic_lastscan=..., scanvalid=60000, ticks=...
+  ieee80211_swscan_check_scan: scan_end returned 1
+
+The INIT -> SCAN transition always runs the stored request through
+ieee80211_check_scan() (ieee80211_sta.c, IEEE80211_FEXT_SCANREQ). With the
+FLUSH bit lost, the "cache hot" shortcut applies (last scan less than
+iv_scanvalid ago). With NOPICK the scan then ends at once without scanning,
+although entering INIT has just emptied the cache (point 5). So from user
+space, a scan requested in INIT within 60 s of the last scan never scans,
+whatever the flags. The same field is used by the adhoc, hostap, mesh and
+tdma state machines.
+
+Fix: make iv_scanreq_flags an int (or uint32_t).
+
+7. iwx driver: after a disassociation, firmware scans return (almost) nothing
+-----------------------------------------------------------------------------
+Same firmware with both drivers: iwx(4) reports "fw 77.f39cc7f9.0", iwlwifi
+loads iwlwifi-QuZ-a0-jf-b0-77.ucode 77.f39cc7f9.0.
+
+With iwx, scans while associated work: 14-15 beacons/probe responses per
+scan. After the disassociation of point 5, each scan is a real scan of the
+20 channels (ieee80211_swscan_start_scan_locked() ... ieee80211_scan_done()),
+but iwx reports it complete (IWX_SCAN_COMPLETE_UMAC -> iwx_endscan()) right
+after the first channel, with all channels marked done and (almost) no frames
+received:
+
+  run 1 (traces/05-*): 1 scan after the disassociation, 1 frame (enough to
+                       associate, by luck)
+  run 2 (traces/04-*): 8 scans after the disassociation, 0 frames each;
+                       wpa_supplicant only got the network again 68 s later
+
+  scan_curchan_task: chan  44v ->   1g [active, dwell min 20ms max 200ms]
+  scan_curchan_task: waiting
+  ieee80211_scan_done: called
+  scan_curchan_task: loop start; scandone=1, scanstop=1, ss_iflags=0x20, ss_next=20, ss_last=20
+
+This looks like the iwlwifi behaviour of point 1, which was also seen while
+disconnected (after "wpa_cli disable_network"). I don't have the firmware's
+scan status for these scans: iwx prints it only with
+dev.iwx.0.debug=0xffffffff. I can capture it if that's useful.
+
+8. Attempt to fix using newer firmware (no luck)
+------------------------------------------------
+Intel's iwlwifi linux-firmware tree has two builds of
+iwlwifi-QuZ-a0-jf-b0-77.ucode newer than the 20260410 snapshot used by
+wifi-firmware-iwlwifi-kmod (API 77 is the only one both drivers accept for
+this card):
+
+  tag iwlwifi-fw-2026-07-02  77.aa2dd297.0  "release/core74::aa2dd297"
+  tag iwlwifi-fw-2026-08-20  77.8dbafb52.0  "release/core74::8dbafb52"
+
+I installed the 2026-08-20 build ("iwlwifi0: loaded firmware version
+77.8dbafb52.0"), with regdomain ETSI / country FR, and repeated the tests
+with iwlwifi:
+
+- Scans while associated (traces/06-*): 3 scans, 0 management frames each.
+  The firmware reports "Scan completed: ... status=completed,
+  EBS=successful" after about 2 s, LinuxKPI "aborted 0", and no beacon or
+  probe response is delivered. Same as point 1.
+- Switching networks as in point 5 (traces/07-*): the scans received 0 (the
+  scan while associated), then 0, 0, 26 (all from the channel of the
+  previous AP), 0, 0, 0, 1 frames.
+
+Meanwhile the 5 GHz AP has moved to channel 108 (5540 MHz, VHT160), a DFS
+channel (invisible with the default country US). After the one beacon from
+it, wpa_supplicant tried to associate there twice, and both times got
+"Authentication with <AP> timed out." (10 s each); the 2.4 GHz network of the
+same AP works. My guess, not verified: since
+linuxkpi_regulatory_set_wiphy_regd_sync() is a stub (point 4), the DFS / no-IR
+information from the firmware never reaches the channel flags, and the
+firmware doesn't transmit (or rejects the authentication) on that channel.
+(Channel 108 wasn't tested with iwx: during the iwx tests the AP was back on
+channel 44.)
+
+Same firmware with iwx(4) (devctl set driver -f pci0:0:20:3 iwx;
+"iwx0: hw rev 0x350, fw 77.8dbafb52.0"):
+
+- Scans while associated: 56, 57 and 56 management frames per scan, as with
+  the old firmware.
+- Two network switches as in point 5 (traces/08-* and 09-*): both ended
+  connected to the requested network, but each time through the same
+  sequence ("transition discarded", ENOENT, authentication timeout) and only
+  because a scan after the disassociation caught a single frame of the
+  target. The scans after the disassociation received 1, 1 and 1 frames
+  (old firmware: 1, and 0 in 8 scans). In the second switch the first scan
+  caught only the previous AP, wpa_supplicant connected there, and only a
+  later scan caught the requested one.
+
+So the newest firmware build changes neither problem: no frames during
+scans while associated with iwlwifi (point 1), and (almost) no frames during
+scans after a disassociation with iwx (point 7). I haven't tested the
+2026-07-02 build (77.aa2dd297.0).
+
+A side note, in case someone tries the same: "kldunload if_iwlwifi" (with
+if_iwx.ko already loaded) returned without error, but iwlwifi0 detached and
+re-attached at once (same kld id), so iwx never got the device;
+"devctl set driver -f" works.
+
+Status on 15.2, stable/15 and main
+----------------------------------
+I checked the source (reading only, not tested) of:
+  main         31438e652 (2026-12-09)
+  stable/15    664324825 (2026-11-20)
+  releng/15.2  1f7440076 (2026-12-04)
+In the code involved here, releng/15.2 and stable/15 are the same. I found
+no change that fixes any of points 1-8:
+
+- Point 1: sys/contrib/dev/iwlwifi is the same on all three branches as on
+  releng/15.1. LinuxKPI still requests all channels for every scan
+  (LKPI_80211_USE_SCANLIST and LKPI_80211_BGSCAN not defined).
+- Point 2: unchanged on all three branches (uint8_t rssi,
+  "rx_stats->c_rssi = rssi * 2"). On main, 17e9c00c7 (2026-12-01, "net80211:
+  introduce ieee80211_nf_t ...") documents the limit in _ieee80211.h,
+  above net80211_rssi_t: "XXX this has a range problem. The maximum value it
+  can represent is 63.5dB, which above a -92dBm noise floor is -28.5dBm ...
+  achievable if a device is adjacent to a transmitter." The LinuxKPI
+  conversion still wraps instead of clamping.
+  iwx(4) had a similar problem: in 15.1 it stores an absolute dBm value
+  times 2 in c_rssi. On main, e56f7becc (2025-11-15, "iwx: clean up /
+  document noise floor and RSSI fetching") replaces this with
+  iwx_calculate_rssi(), which clamps the value. That commit is not in
+  stable/15 or releng/15.2.
+- Point 3: unchanged on all three branches: req.n_ssids =
+  min(ss->ss_nssid, max_scan_ssids), no wildcard SSID added.
+- Point 4: linuxkpi_regulatory_set_wiphy_regd_sync() is still a stub
+  (TODO(); "XXX-BZ finish the rest.") on all three branches.
+- Point 5: unchanged on all three branches: entering INIT still flushes the
+  scan cache (ieee80211_proto.c), and setmlme_assoc_sta() still returns
+  ENOENT for a BSS missing from it. Base wpa_supplicant is 2.12 on all three
+  branches, and still deauthenticates before switching to a different
+  configured network (events.c, wpas_select_network_from_last_scan()).
+- Point 6: iv_scanreq_flags is still a uint16_t (ieee80211_var.h:479 on
+  main).
+- Points 7 and 8: no related change in if_iwx.c besides the RSSI one above.
+- The patch below applies to main, stable/15 and releng/15.2 without fuzz
+  (only line offsets). I haven't compiled it on those branches.
+
+A recent related change on main: 26e7dea8e (2026-11-26, PR 301132,
+"wpa_supplicant: Mark FreeBSD scan result levels as dBm"), which is not in
+stable/15 or releng/15.2. Without WPA_SCAN_LEVEL_DBM, wpa_supplicant could
+prefer a stronger 2.4 GHz BSS over a faster 5 GHz BSS. It doesn't fix
+point 2, and point 2 limits what it can do: once wpa_supplicant treats the
+levels as dBm, an AP whose RSSI wrapped (point 2) is reported at about
+-95 dBm and ranks last, although it is the nearest one.
+
+Possibly related bug reports:
+- PR 287393 (AX210, iwlwifi, 14.3, open, no patch): only 2.4 GHz networks
+  are found after boot, and the 5 GHz BSS never shows in the scan results;
+  works if 2.4 GHz is disabled on the AP or wpa_supplicant is restricted to
+  5 GHz frequencies. This would match points 1 and 2: wpa_supplicant first
+  associates on 2.4 GHz (the nearby 5 GHz AP looks weak), and the scans
+  done while associated no longer return other BSSes. The AX210 uses a
+  different firmware family from the 9560, which would point to LinuxKPI
+  rather than one firmware. Not verified: the frame counts of point 1
+  (wlanstats) on that machine would tell.
+- PR 292449 (rtwn): 5 GHz networks are not found while 2.4 GHz
+  channels are enabled; "ifconfig wlan0 chanlist 36-165" and a restart of
+  wpa_supplicant help. A possible cause, not described above because it
+  doesn't affect iwlwifi: wpa_supplicant's driver_bsd calls
+  bsd_set_mediaopt() on every scan, which reads ifm_current with
+  SIOCGIFMEDIA and writes it back with SIOCSIFMEDIA. While associated,
+  ieee80211_media_status() reports the active mode as the current one
+  (e.g. 11ng), so ieee80211_media_change() sets iv_des_mode to it, and the
+  station scan (makescanlist()) then only covers that band. I reproduced
+  this with iwx(4): "desired mode 11ng", 11 channels scanned, the 5 GHz AP
+  never found; after "ifconfig wlan0 media autoselect", 20 channels and
+  the AP found. Native drivers (iwx, iwm, rtwn, ...) are affected; LinuxKPI
+  ignores net80211's channel list. Still the same on all three branches
+  (wpa_supplicant 2.12).
+- A freebsd-wireless post about a 9560 with iwlwifi on 14.3: "wpa_cli
+  always show FAIL-BUSY, scan never finished, only current network is
+  shown in scan_results". No answer. This looks like point 1.
+  [TODO: add the link]
+
+Patch
+-----
+linuxkpi-80211-rssi-wildcard.diff, against releng/15.1 (release/15.1.0-p7),
+for problems 2 and 3. It compiles with the kernel module flags (-Werror). It
+is not runtime-tested. It applies to main, stable/15 and releng/15.2
+without fuzz. No patch for points 5-7.
+
+Traces referenced as traces/NN are available on request after cleaning of personal information.
+
+

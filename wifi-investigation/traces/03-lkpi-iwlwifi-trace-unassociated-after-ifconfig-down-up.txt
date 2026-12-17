@@ -1,0 +1,282 @@
+lkpi_ic_scan_start:4658: iwlwifi0 SCAN scan_flags 2<HW>
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xc/2467/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xd/2472/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xe/2484/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x34/5260/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x38/5280/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x3c/5300/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x40/5320/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x44/5340/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x48/5360/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x4c/5380/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x50/5400/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x54/5420/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x58/5440/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x5c/5460/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x60/5480/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x64/5500/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x68/5520/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x6c/5540/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x70/5560/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x74/5580/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x78/5600/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x7c/5620/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x80/5640/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x84/5660/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x88/5680/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x8c/5700/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x90/5720/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xa9/5845/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xad/5865/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb1/5885/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb5/5905/0]
+lkpi_ic_scan_start:4878: iwlwifi0 SCAN Channel List (nchan=20):  36(5180) 40(5200) 44(5220) 48(5240) 149(5745) 153(5765) 157(5785) 161(5805) 165(5825) 1(2412) 2(2417) 3(2422) 4(2427) 5(2432) 6(2437) 7(2442) 8(2447) 9(2452) 10(2457) 11(2462)
+lkpi_ic_scan_start:4952: iwlwifi0 SCAN Starting HW_SCAN: scan_flags 3<RUNING,HW>, ie_len 96, n_ssids 1, n_chan 20, common_ie_len 0 [44, 52]
+iwlwifi0: 101202 2156472461 iwl_mvm_scan_6ghz_passive_scan IWL_DL_SCAN 6GHz passive scan: no wildcard SSID
+iwlwifi0: 101202 2156472461 iwl_mvm_mei_limited_scan IWL_DL_SCAN mei_limited_scan: no connection info
+iwlwifi0: 101202 2156472461 iwl_mvm_scan_umac_fill_general_p_v12 IWL_DL_SCAN General: flags=0xc2, flags2=0x0
+iwlwifi0: 101202 2156472462 _iwl_mvm_single_scan_start IWL_DL_SCAN Scan request send success: type=1, uid=0
+lkpi_ic_set_channel:5217: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 36 nothing to do.
+lkpi_ic_scan_curchan:5128: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 36 maxdwell 200
+iwlwifi0: 100044 2156472692 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: uid=0 type=1, status=completed, EBS=inactive
+iwlwifi0: 100044 2156472692 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: scan_status=0x1
+iwlwifi0: 100044 2156472692 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: line=0, iter=0, elapsed time=0
+linuxkpi_ieee80211_scan_completed:7439: iwlwifi0 SCAN scan_flags 3<RUNING,HW> info { 0, 3a:07:16:e6:87:50, aborted 0 }
+iwlwifi0: 100044 2156472692 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: after update: scan_status=0x0
+lkpi_ic_scan_end:5073: iwlwifi0 SCAN scan_flags 2<HW>
+lkpi_ic_scan_start:4658: iwlwifi0 SCAN scan_flags 2<HW>
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xc/2467/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xd/2472/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xe/2484/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x34/5260/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x38/5280/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x3c/5300/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x40/5320/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x44/5340/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x48/5360/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x4c/5380/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x50/5400/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x54/5420/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x58/5440/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x5c/5460/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x60/5480/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x64/5500/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x68/5520/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x6c/5540/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x70/5560/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x74/5580/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x78/5600/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x7c/5620/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x80/5640/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x84/5660/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x88/5680/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x8c/5700/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x90/5720/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xa9/5845/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xad/5865/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb1/5885/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb5/5905/0]
+lkpi_ic_scan_start:4878: iwlwifi0 SCAN Channel List (nchan=20):  36(5180) 40(5200) 44(5220) 48(5240) 149(5745) 153(5765) 157(5785) 161(5805) 165(5825) 1(2412) 2(2417) 3(2422) 4(2427) 5(2432) 6(2437) 7(2442) 8(2447) 9(2452) 10(2457) 11(2462)
+lkpi_ic_scan_start:4952: iwlwifi0 SCAN Starting HW_SCAN: scan_flags 3<RUNING,HW>, ie_len 96, n_ssids 1, n_chan 20, common_ie_len 0 [44, 52]
+iwlwifi0: 101202 2156477701 iwl_mvm_scan_6ghz_passive_scan IWL_DL_SCAN 6GHz passive scan: no wildcard SSID
+iwlwifi0: 101202 2156477701 iwl_mvm_mei_limited_scan IWL_DL_SCAN mei_limited_scan: no connection info
+iwlwifi0: 101202 2156477701 iwl_mvm_scan_umac_fill_general_p_v12 IWL_DL_SCAN General: flags=0xc2, flags2=0x0
+iwlwifi0: 101202 2156477701 _iwl_mvm_single_scan_start IWL_DL_SCAN Scan request send success: type=1, uid=0
+lkpi_ic_set_channel:5217: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 36 nothing to do.
+lkpi_ic_scan_curchan:5128: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 36 maxdwell 200
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2442 chan 7    len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0x37a0 11529077514244 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 9595401021620 9584762441 994844419, 100<MACTIME_PLCP_START>, 2442, 0, 0, 0 band 0, 3 { -37 -29 0 0 }, -29, 0 0 0 0 0 0 0
+iwlwifi0: 100048 2156478156 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: uid=0 type=1, status=completed, EBS=successful
+iwlwifi0: 100048 2156478156 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: scan_status=0x1
+iwlwifi0: 100048 2156478156 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: line=0, iter=0, elapsed time=0
+linuxkpi_ieee80211_scan_completed:7439: iwlwifi0 SCAN scan_flags 3<RUNING,HW> info { 0, 3a:07:16:e6:87:50, aborted 0 }
+iwlwifi0: 100048 2156478156 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: after update: scan_status=0x0
+lkpi_ic_scan_end:5073: iwlwifi0 SCAN scan_flags 2<HW>
+lkpi_ic_scan_start:4658: iwlwifi0 SCAN scan_flags 2<HW>
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xc/2467/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xd/2472/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xe/2484/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x34/5260/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x38/5280/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x3c/5300/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x40/5320/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x44/5340/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x48/5360/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x4c/5380/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x50/5400/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x54/5420/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x58/5440/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x5c/5460/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x60/5480/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x64/5500/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x68/5520/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x6c/5540/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x70/5560/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x74/5580/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x78/5600/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x7c/5620/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x80/5640/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x84/5660/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x88/5680/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x8c/5700/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x90/5720/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xa9/5845/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xad/5865/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb1/5885/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb5/5905/0]
+lkpi_ic_scan_start:4878: iwlwifi0 SCAN Channel List (nchan=20):  36(5180) 40(5200) 44(5220) 48(5240) 149(5745) 153(5765) 157(5785) 161(5805) 165(5825) 1(2412) 2(2417) 3(2422) 4(2427) 5(2432) 6(2437) 7(2442) 8(2447) 9(2452) 10(2457) 11(2462)
+lkpi_ic_scan_start:4952: iwlwifi0 SCAN Starting HW_SCAN: scan_flags 3<RUNING,HW>, ie_len 96, n_ssids 1, n_chan 20, common_ie_len 0 [44, 52]
+iwlwifi0: 101202 2156483160 iwl_mvm_scan_6ghz_passive_scan IWL_DL_SCAN 6GHz passive scan: no wildcard SSID
+iwlwifi0: 101202 2156483160 iwl_mvm_mei_limited_scan IWL_DL_SCAN mei_limited_scan: no connection info
+iwlwifi0: 101202 2156483160 iwl_mvm_scan_umac_fill_general_p_v12 IWL_DL_SCAN General: flags=0xc2, flags2=0x0
+iwlwifi0: 101202 2156483161 _iwl_mvm_single_scan_start IWL_DL_SCAN Scan request send success: type=1, uid=0
+lkpi_ic_set_channel:5217: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 36 nothing to do.
+lkpi_ic_scan_curchan:5128: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 36 maxdwell 200
+iwlwifi0: 100043 2156483615 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: uid=0 type=1, status=completed, EBS=successful
+iwlwifi0: 100043 2156483615 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: scan_status=0x1
+iwlwifi0: 100043 2156483615 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: line=0, iter=0, elapsed time=0
+linuxkpi_ieee80211_scan_completed:7439: iwlwifi0 SCAN scan_flags 3<RUNING,HW> info { 0, 3a:07:16:e6:87:50, aborted 0 }
+iwlwifi0: 100043 2156483615 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: after update: scan_status=0x0
+lkpi_ic_scan_end:5073: iwlwifi0 SCAN scan_flags 2<HW>
+lkpi_ic_scan_start:4658: iwlwifi0 SCAN scan_flags 2<HW>
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xc/2467/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xd/2472/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xe/2484/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x34/5260/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x38/5280/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x3c/5300/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x40/5320/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x44/5340/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x48/5360/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x4c/5380/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x50/5400/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x54/5420/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x58/5440/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x5c/5460/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x60/5480/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x64/5500/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x68/5520/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x6c/5540/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x70/5560/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x74/5580/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x78/5600/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x7c/5620/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x80/5640/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x84/5660/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x88/5680/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x8c/5700/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x90/5720/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xa9/5845/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xad/5865/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb1/5885/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb5/5905/0]
+lkpi_ic_scan_start:4878: iwlwifi0 SCAN Channel List (nchan=20):  36(5180) 40(5200) 44(5220) 48(5240) 149(5745) 153(5765) 157(5785) 161(5805) 165(5825) 1(2412) 2(2417) 3(2422) 4(2427) 5(2432) 6(2437) 7(2442) 8(2447) 9(2452) 10(2457) 11(2462)
+lkpi_ic_scan_start:4952: iwlwifi0 SCAN Starting HW_SCAN: scan_flags 3<RUNING,HW>, ie_len 96, n_ssids 1, n_chan 20, common_ie_len 0 [44, 52]
+iwlwifi0: 101202 2156488617 iwl_mvm_scan_6ghz_passive_scan IWL_DL_SCAN 6GHz passive scan: no wildcard SSID
+iwlwifi0: 101202 2156488617 iwl_mvm_mei_limited_scan IWL_DL_SCAN mei_limited_scan: no connection info
+iwlwifi0: 101202 2156488617 iwl_mvm_scan_umac_fill_general_p_v12 IWL_DL_SCAN General: flags=0xc2, flags2=0x0
+iwlwifi0: 101202 2156488618 _iwl_mvm_single_scan_start IWL_DL_SCAN Scan request send success: type=1, uid=0
+lkpi_ic_set_channel:5217: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 36 nothing to do.
+lkpi_ic_scan_curchan:5128: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 36 maxdwell 200
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2442 chan 7    len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0x3d10 11529088204804 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 9606091607025 9595452991 1005534969, 100<MACTIME_PLCP_START>, 2442, 0, 0, 0 band 0, 3 { -37 -28 0 0 }, -28, 0 0 0 0 0 0 0
+iwlwifi0: 100044 2156488908 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: uid=0 type=1, status=completed, EBS=inactive
+iwlwifi0: 100044 2156488908 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: scan_status=0x1
+iwlwifi0: 100044 2156488908 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: line=0, iter=0, elapsed time=0
+linuxkpi_ieee80211_scan_completed:7439: iwlwifi0 SCAN scan_flags 3<RUNING,HW> info { 0, 3a:07:16:e6:87:50, aborted 0 }
+iwlwifi0: 100044 2156488908 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: after update: scan_status=0x0
+lkpi_ic_scan_end:5073: iwlwifi0 SCAN scan_flags 2<HW>
+lkpi_ic_scan_start:4658: iwlwifi0 SCAN scan_flags 2<HW>
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xc/2467/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xd/2472/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xe/2484/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x34/5260/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x38/5280/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x3c/5300/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x40/5320/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x44/5340/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x48/5360/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x4c/5380/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x50/5400/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x54/5420/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x58/5440/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x5c/5460/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x60/5480/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x64/5500/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x68/5520/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x6c/5540/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x70/5560/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x74/5580/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x78/5600/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x7c/5620/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x80/5640/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x84/5660/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x88/5680/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x8c/5700/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x90/5720/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xa9/5845/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xad/5865/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb1/5885/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb5/5905/0]
+lkpi_ic_scan_start:4878: iwlwifi0 SCAN Channel List (nchan=20):  36(5180) 40(5200) 44(5220) 48(5240) 149(5745) 153(5765) 157(5785) 161(5805) 165(5825) 1(2412) 2(2417) 3(2422) 4(2427) 5(2432) 6(2437) 7(2442) 8(2447) 9(2452) 10(2457) 11(2462)
+lkpi_ic_scan_start:4952: iwlwifi0 SCAN Starting HW_SCAN: scan_flags 3<RUNING,HW>, ie_len 96, n_ssids 1, n_chan 20, common_ie_len 0 [44, 52]
+iwlwifi0: 101202 2156493923 iwl_mvm_scan_6ghz_passive_scan IWL_DL_SCAN 6GHz passive scan: no wildcard SSID
+iwlwifi0: 101202 2156493923 iwl_mvm_mei_limited_scan IWL_DL_SCAN mei_limited_scan: no connection info
+iwlwifi0: 101202 2156493923 iwl_mvm_scan_umac_fill_general_p_v12 IWL_DL_SCAN General: flags=0xc2, flags2=0x0
+iwlwifi0: 101202 2156493924 _iwl_mvm_single_scan_start IWL_DL_SCAN Scan request send success: type=1, uid=0
+lkpi_ic_set_channel:5217: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 36 nothing to do.
+lkpi_ic_scan_curchan:5128: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 36 maxdwell 200
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2442 chan 7    len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0x3fe0 11529093734404 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 9611621246936 9600982586 1011064564, 100<MACTIME_PLCP_START>, 2442, 0, 0, 0 band 0, 3 { -37 -28 0 0 }, -28, 0 0 0 0 0 0 0
+iwlwifi0: 100048 2156494378 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: uid=0 type=1, status=completed, EBS=successful
+iwlwifi0: 100048 2156494378 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: scan_status=0x1
+iwlwifi0: 100048 2156494378 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: line=0, iter=0, elapsed time=0
+linuxkpi_ieee80211_scan_completed:7439: iwlwifi0 SCAN scan_flags 3<RUNING,HW> info { 0, 3a:07:16:e6:87:50, aborted 0 }
+iwlwifi0: 100048 2156494378 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: after update: scan_status=0x0
+lkpi_ic_scan_end:5073: iwlwifi0 SCAN scan_flags 2<HW>
+lkpi_ic_scan_start:4658: iwlwifi0 SCAN scan_flags 2<HW>
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xc/2467/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xd/2472/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xe/2484/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x34/5260/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x38/5280/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x3c/5300/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x40/5320/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x44/5340/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x48/5360/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x4c/5380/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x50/5400/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x54/5420/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x58/5440/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x5c/5460/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x60/5480/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x64/5500/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x68/5520/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x6c/5540/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x70/5560/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x74/5580/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x78/5600/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x7c/5620/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x80/5640/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x84/5660/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x88/5680/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x8c/5700/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x90/5720/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xa9/5845/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xad/5865/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb1/5885/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb5/5905/0]
+lkpi_ic_scan_start:4878: iwlwifi0 SCAN Channel List (nchan=20):  36(5180) 40(5200) 44(5220) 48(5240) 149(5745) 153(5765) 157(5785) 161(5805) 165(5825) 1(2412) 2(2417) 3(2422) 4(2427) 5(2432) 6(2437) 7(2442) 8(2447) 9(2452) 10(2457) 11(2462)
+lkpi_ic_scan_start:4952: iwlwifi0 SCAN Starting HW_SCAN: scan_flags 3<RUNING,HW>, ie_len 96, n_ssids 1, n_chan 20, common_ie_len 0 [44, 52]
+iwlwifi0: 101202 2156499387 iwl_mvm_scan_6ghz_passive_scan IWL_DL_SCAN 6GHz passive scan: no wildcard SSID
+iwlwifi0: 101202 2156499387 iwl_mvm_mei_limited_scan IWL_DL_SCAN mei_limited_scan: no connection info
+iwlwifi0: 101202 2156499387 iwl_mvm_scan_umac_fill_general_p_v12 IWL_DL_SCAN General: flags=0xc2, flags2=0x0
+iwlwifi0: 101202 2156499388 _iwl_mvm_single_scan_start IWL_DL_SCAN Scan request send success: type=1, uid=0
+lkpi_ic_set_channel:5217: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 36 nothing to do.
+lkpi_ic_scan_curchan:5128: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 36 maxdwell 200
+iwlwifi0: 100044 2156499842 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: uid=0 type=1, status=completed, EBS=successful
+iwlwifi0: 100044 2156499842 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: scan_status=0x1
+iwlwifi0: 100044 2156499842 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: line=0, iter=0, elapsed time=0
+linuxkpi_ieee80211_scan_completed:7439: iwlwifi0 SCAN scan_flags 3<RUNING,HW> info { 0, 3a:07:16:e6:87:50, aborted 0 }
+iwlwifi0: 100044 2156499842 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: after update: scan_status=0x0
+lkpi_ic_scan_end:5073: iwlwifi0 SCAN scan_flags 2<HW>

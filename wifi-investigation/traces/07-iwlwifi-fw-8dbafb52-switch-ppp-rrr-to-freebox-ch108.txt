@@ -1,0 +1,454 @@
+lkpi_ic_scan_end:5073: iwlwifi0 SCAN scan_flags 2<HW>
+linuxkpi_ieee80211_scan_completed:7439: iwlwifi0 SCAN scan_flags 3<RUNING,HW> info { 0, 3a:07:16:e6:87:54, aborted 0 }
+wlan0: ieee80211_scan_done: called
+wlan0: scan_curchan_task: loop start; scandone=1, scanstop=1, ss_iflags=0x20, ss_next=13, ss_last=13
+wlan0: scan_end: out
+lkpi_ic_scan_end:5073: iwlwifi0 SCAN scan_flags 2<HW>
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: scan_end: done, [ticks 2147215730, dwell min 20 scanend 4294697517]
+wlan0: scan_done: Dropping out of scan; ss_next=13, ss_last=13
+wlan0: notify scan done
+wlan0: ieee80211_scanreq: vap 0xfffffe013cafb010 iv_state 0x5 (RUN) flags 0x13 duration 0x7fffffff mindwell 0 maxdwell 0 nssid 1
+wlan0: ieee80211_swscan_start_scan_locked: active scan, duration 2147483647 mindwell 0 maxdwell 0, desired mode auto, append, nopick, once
+wlan0: scan set 1g, 6g, 11g, 7g, 13g, 52a, 56a, 60a, 64a, 36a, 40a, 44a, 48a, 2g, 3g, 4g, 5g, 8g, 9g, 10g, 12g, 149a, 153a, 157a, 161a, 165a, 100a, 104a, 108a, 112a, 116a, 120a, 124a, 128a, 132a, 136a, 140a, 169a, 173awlan0:  dwell min 20ms max 200ms
+lkpi_ic_scan_start:4658: iwlwifi0 SCAN scan_flags 2<HW>
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xe/2484/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x48/5360/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x4c/5380/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x50/5400/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x54/5420/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x58/5440/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x5c/5460/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x90/5720/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb1/5885/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb5/5905/0]
+lkpi_ic_scan_start:4878: iwlwifi0 SCAN Channel List (nchan=41):  36(5180) 40(5200) 44(5220) 48(5240) 52(5260) 56(5280) 60(5300) 64(5320) 68(5340) 96(5480) 100(5500) 104(5520) 108(5540) 112(5560) 116(5580) 120(5600) 124(5620) 128(5640) 132(5660) 136(5680) 140(5700) 149(5745) 153(5765) 157(5785) 161(5805) 165(5825) 169(5845) 173(5865) 1(2412) 2(2417) 3(2422) 4(2427) 5(2432) 6(2437) 7(2442) 8(2447) 9(2452) 10(2457) 11(2462) 12(2467) 13(2472)
+lkpi_ic_scan_start:4952: iwlwifi0 SCAN Starting HW_SCAN: scan_flags 3<RUNING,HW>, ie_len 96, n_ssids 1, n_chan 41, common_ie_len 0 [44, 52]
+wlan0: scan_curchan_task: loop start; scandone=0, scanstop=0, ss_iflags=0x2, ss_next=0, ss_last=39
+wlan0: scan_curchan_task: chan  11n ->   1g [active, dwell min 20ms max 200ms]
+lkpi_ic_set_channel:5217: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 1 nothing to do.
+lkpi_ic_scan_curchan:5128: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 1 maxdwell 200
+wlan0: scan_curchan_task: waiting
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 336706087434 11566843102773 326096434, 120<DUP_VALIDATED,MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 2 { -127 -29 0 0 }, -29, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new probe_resp on chan 11 (bss chan 11) "ppp-rrr" rssi -122
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+wlan0: ieee80211_swscan_add_scan: chan   1g min dwell met (2147219352 > 2147218058)
+lkpi_ic_scan_mindwell:5146: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 1 mindwell 20
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 336797090606 11566843193817 326187478, 120<DUP_VALIDATED,MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 2 { -127 -28 0 0 }, -28, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new probe_resp on chan 11 (bss chan 11) "ppp-rrr" rssi -120
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+wlan0: ieee80211_scanreq: vap 0xfffffe013cafb010 iv_state 0x5 (RUN) flags 0x20052 duration 0x7fffffff mindwell 0 maxdwell 0 nssid 1
+wlan0: ieee80211_check_scan: active scan, append, nojoin, once
+wlan0: ieee80211_swscan_start_scan_locked: active scan already in progress
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 338244717675 11566844585228 327578888, 100<MACTIME_PLCP_START>, 5220, 0, 0, 0 band 1, 2 { -127 -27 0 0 }, -27, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:50] new probe_resp on chan 44 (bss chan 44) linuxkpi_ieee80211_scan_completed:7439: iwlwifi0 SCAN scan_flags 3<RUNING,HW> info { 0, 3a:07:16:e6:87:54, aborted 0 }
+"Freebox-2AE167"wlan0: ieee80211_scan_done: called
+wlan0: scan_curchan_task: loop start; scandone=1, scanstop=1, ss_iflags=0x21, ss_next=39, ss_last=39
+wlan0: scan_end: out
+lkpi_ic_scan_end:5073: iwlwifi0 SCAN scan_flags 2<HW>
+wlan0: sta_pick_bss: nopick; return 1
+wlan0: scan_end: done, [ticks 2147220891, dwell min 20 scanend 4294701683]
+wlan0: scan_done: Dropping out of scan; ss_next=39, ss_last=39
+wlan0: notify scan done
+ rssi -118
+[3a:07:16:e6:87:50] caps 0x1111 bintval 120 erp 0x0 country [FR  36-43,23 100-110,30]
+wlan0: ieee80211_swscan_add_scan: chan  11n min dwell met (2147220891 > 2147218058)
+lkpi_ic_scan_mindwell:5146: iwlwifi0 SCAN scan_flags 2<HW> chan 11 mindwell 20
+wlan0: [3a:07:16:e6:87:54] station assoc via MLME
+wlan0: ieee80211_new_state_locked:2750: starting state update RUN -> RUN (ASSOC)
+wlan0: ieee80211_new_state_locked: RUN -> ASSOC (arg 1) (nrunning 0 nscanning 0)
+wlan0: ieee80211_newstate_cb:2566: running state update RUN -> ASSOC (1)
+wlan0: ieee80211_newstate_cb: RUN -> ASSOC arg 1
+lkpi_stop_hw_scan:2063: iwlwifi0 SCAN scan_flags 2<HW>
+wlan0: sta_newstate: RUN -> ASSOC (1)
+wlan0: ieee80211_swscan_cancel_scan: called; F_SCAN=0, vap=match, signal=0
+wlan0: link state changed to DOWN
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 2<HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa310 11566844682244 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 338284905472 11566844681867 327675527, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -34 -27 0 0 }, -27, 0 0 0 0 0 0 0
+wlan0: ieee80211_scanreq: vap 0xfffffe013cafb010 iv_state 0x3 (ASSOC) flags 0x20052 duration 0x7fffffff mindwell 0 maxdwell 0 nssid 1
+wlan0: ieee80211_check_scan: active scan, append, nojoin, once
+wlan0: cache hot; ic_lastscan=2147220891, scanvalid=60000, ticks=2147220996
+wlan0:  macaddr          bssid         chan  rssi  rate flag  wep  essid
+ - 3a:07:16:e6:87:54 3a:07:16:e6:87:54   11    +1! 54M   ess  wep  "ppp-rrr"!
+ - 3a:07:16:e6:87:50 3a:07:16:e6:87:50   44!   +1! 54M   ess  wep  "Freebox-2AE167"!
+wlan0: ieee80211_swscan_check_scan: scan_end returned 0
+wlan0: ieee80211_swscan_start_scan_locked: active scan, duration 2147483647 mindwell 0 maxdwell 0, desired mode 11ng, append, nojoin, once
+wlan0: scan set 1g, 6g, 11g, 7g, 13g, 2g, 3g, 4g, 5g, 8g, 9g, 10g, 12gwlan0:  dwell min 20ms max 200ms
+lkpi_ic_scan_start:4658: iwlwifi0 SCAN scan_flags 2<HW>
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xe/2484/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x48/5360/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x4c/5380/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x50/5400/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x54/5420/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x58/5440/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x5c/5460/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x90/5720/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb1/5885/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb5/5905/0]
+lkpi_ic_scan_start:4878: iwlwifi0 SCAN Channel List (nchan=41):  36(5180) 40(5200) 44(5220) 48(5240) 52(5260) 56(5280) 60(5300) 64(5320) 68(5340) 96(5480) 100(5500) 104(5520) 108(5540) 112(5560) 116(5580) 120(5600) 124(5620) 128(5640) 132(5660) 136(5680) 140(5700) 149(5745) 153(5765) 157(5785) 161(5805) 165(5825) 169(5845) 173(5865) 1(2412) 2(2417) 3(2422) 4(2427) 5(2432) 6(2437) 7(2442) 8(2447) 9(2452) 10(2457) 11(2462) 12(2467) 13(2472)
+lkpi_ic_scan_start:4952: iwlwifi0 SCAN Starting HW_SCAN: scan_flags 3<RUNING,HW>, ie_len 96, n_ssids 1, n_chan 41, common_ie_len 0 [44, 52]
+wlan0: scan_curchan_task: loop start; scandone=0, scanstop=0, ss_iflags=0x3, ss_next=0, ss_last=13
+wlan0: scan_curchan_task: chan  11n ->   1g [active, dwell min 20ms max 200ms]
+lkpi_ic_set_channel:5217: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 1 nothing to do.
+lkpi_ic_scan_curchan:5128: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 1 maxdwell 200
+wlan0: scan_curchan_task: waiting
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa320 11566844805124 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 338407777005 11566844804747 327798407, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -34 -27 0 0 }, -27, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -118
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+wlan0: ieee80211_swscan_add_scan: chan   1g min dwell met (2147221054 > 2147221019)
+lkpi_ic_scan_mindwell:5146: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 1 mindwell 20
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa330 11566844928004 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 338530674418 11566844927627 327921287, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -35 -27 0 0 }, -27, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -118
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa340 11566845050947 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 338653618572 11566845050598 328044258, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -34 -26 0 0 }, -26, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -116
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa350 11566845173764 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 338776435146 11566845173387 328167047, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -34 -27 0 0 }, -27, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -118
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa360 11566845305118 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 338907786463 11566845304741 328298401, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -35 -27 0 0 }, -27, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -118
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa380 11566845542404 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 339145077816 11566845542026 328535686, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -33 -26 0 0 }, -26, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -116
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa390 11566845665284 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 339267961244 11566845664907 328658567, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -35 -27 0 0 }, -27, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -118
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa3a0 11566845788164 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 339390836126 11566845787786 328781446, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -33 -26 0 0 }, -26, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -116
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa3b0 11566845911044 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 339513716802 11566845910667 328904326, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -35 -27 0 0 }, -27, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -118
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa3c0 11566846033924 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 339636599019 11566846033547 329027206, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -35 -27 0 0 }, -27, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -118
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa3d0 11566846156804 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 339759476435 11566846156427 329150086, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -35 -27 0 0 }, -27, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -118
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa3e0 11566846279684 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 339882353794 11566846279307 329272966, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -34 -26 0 0 }, -26, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -116
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa3f0 11566846402564 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 340005207617 11566846402196 329395855, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -33 -26 0 0 }, -26, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -116
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa400 11566846525444 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 340128123683 11566846525067 329518726, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -35 -27 0 0 }, -27, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -118
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa410 11566846648324 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 340250975321 11566846647947 329641606, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -35 -27 0 0 }, -27, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -118
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa420 11566846771204 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 340373886908 11566846770827 329764486, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -34 -27 0 0 }, -27, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -118
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa430 11566846894084 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 340496723065 11566846893707 329887366, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -34 -26 0 0 }, -26, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -116
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa440 11566847016964 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 340619601532 11566847016587 330010246, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -35 -27 0 0 }, -27, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -118
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa450 11566847139844 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 340742524261 11566847139467 330133126, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -35 -27 0 0 }, -27, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -118
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa460 11566847262724 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 340865401646 11566847262346 330256005, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -35 -27 0 0 }, -27, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -118
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa470 11566847385604 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 340988243616 11566847385227 330378885, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -34 -28 0 0 }, -28, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -120
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa480 11566847508484 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 341111123239 11566847508107 330501765, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -34 -27 0 0 }, -27, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -118
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa490 11566847631364 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 341233993533 11566847630987 330624645, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -33 -27 0 0 }, -27, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -118
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa4a0 11566847754244 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 341356930803 11566847753867 330747525, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -33 -27 0 0 }, -27, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -118
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa4b0 11566847877124 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 341479768664 11566847876747 330870405, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -33 -27 0 0 }, -27, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -118
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 2Ghz freq 2462 chan 11   len 292 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:54 3a:07:16:e6:87:54 0xa4c0 11566848000004 120 0x1411 SSID 'ppp-rrr' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 341602649259 11566847999627 330993285, 100<MACTIME_PLCP_START>, 2462, 0, 0, 0 band 0, 3 { -34 -28 0 0 }, -28, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -120
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+linuxkpi_ieee80211_scan_completed:7439: iwlwifi0 SCAN scan_flags 3<RUNING,HW> info { 0, 3a:07:16:e6:87:54, aborted 0 }
+wlan0: ieee80211_scan_done: called
+wlan0: scan_curchan_task: loop start; scandone=1, scanstop=1, ss_iflags=0x21, ss_next=13, ss_last=13
+wlan0: scan_end: out
+wlan0:  macaddr          bssid         chan  rssi  rate flag  wep  essid
+ - 3a:07:16:e6:87:54 3a:07:16:e6:87:54   11    +1! 54M   ess  wep  "ppp-rrr"!
+ - 3a:07:16:e6:87:50 3a:07:16:e6:87:50   44!   +1! 54M   ess  wep  "Freebox-2AE167"!
+wlan0: scan_end: done, [ticks 2147224270, dwell min 20 scanend 4294704644]
+wlan0: scan_done: Dropping out of scan; ss_next=13, ss_last=13
+wlan0: notify scan done
+wlan0: [3a:07:16:e6:87:50] station assoc via MLME
+wlan0: ieee80211_new_state_locked:2750: starting state update ASSOC -> ASSOC (AUTH)
+wlan0: ieee80211_new_state_locked: ASSOC -> AUTH (arg 192) (nrunning 0 nscanning 0)
+wlan0: ieee80211_newstate_cb:2566: running state update ASSOC -> AUTH (1)
+wlan0: ieee80211_newstate_cb: ASSOC -> AUTH arg 192
+lkpi_stop_hw_scan:2063: iwlwifi0 SCAN scan_flags 2<HW>
+wlan0: sta_newstate: ASSOC -> AUTH (192)
+wlan0: ieee80211_swscan_cancel_scan: called; F_SCAN=0, vap=match, signal=0
+wlan0: ni 0xfffffe01466cf000 vap 0xfffffe013cafb010 mode STA state AUTH m 0xfffff8004d7ed300 status 4543576
+wlan0: ni 0xfffffe01466cf000 mode STA state AUTH arg 0x2 status 4543576
+wlan0: vap 0xfffffe013cafb010 mode STA state AUTH flags 0x202400 & 0x80
+wlan0: ieee80211_new_state_locked:2750: starting state update AUTH -> AUTH (SCAN)
+wlan0: ieee80211_new_state_locked: AUTH -> SCAN (arg 1) (nrunning 0 nscanning 0)
+wlan0: ieee80211_newstate_cb:2566: running state update AUTH -> SCAN (1)
+wlan0: ieee80211_newstate_cb: AUTH -> SCAN arg 1
+wlan0: sta_newstate: AUTH -> SCAN (1)
+wlan0: ieee80211_swscan_cancel_scan: called; F_SCAN=0, vap=match, signal=0
+wlan0: [3a:07:16:e6:87:50] ieee80211_scan_assoc_fail: reason 1
+wlan0: [3a:07:16:e6:87:50] sta_assoc_fail: reason 1 fails 1
+wlan0: [3a:07:16:e6:87:50] station deauth via MLME (reason: 3 (sending STA is leaving/has left IBSS or ESS))
+wlan0: ieee80211_new_state_locked:2750: starting state update SCAN -> SCAN (INIT)
+wlan0: ieee80211_new_state_locked: SCAN -> INIT (arg 3) (nrunning 0 nscanning 0)
+wlan0: ieee80211_swscan_cancel_scan: called; F_SCAN=0, vap=match, signal=0
+wlan0: ieee80211_newstate_cb:2566: running state update SCAN -> INIT (1)
+wlan0: ieee80211_newstate_cb: SCAN -> INIT arg 3
+wlan0: sta_newstate: SCAN -> INIT (3)
+wlan0: ieee80211_swscan_cancel_scan: called; F_SCAN=0, vap=match, signal=0
+wlan0: ieee80211_scan_flush
+wlan0: ieee80211_scanreq: vap 0xfffffe013cafb010 iv_state 0 (INIT) flags 0x20052 duration 0x7fffffff mindwell 0 maxdwell 0 nssid 1
+wlan0: ieee80211_new_state_locked:2750: starting state update INIT -> INIT (SCAN)
+wlan0: ieee80211_new_state_locked: INIT -> SCAN (arg 0) (nrunning 0 nscanning 0)
+wlan0: ieee80211_newstate_cb:2566: running state update INIT -> SCAN (1)
+wlan0: ieee80211_newstate_cb: INIT -> SCAN arg 0
+wlan0: sta_newstate: INIT -> SCAN (0)
+wlan0: ieee80211_swscan_cancel_scan: called; F_SCAN=0, vap=match, signal=0
+wlan0: ieee80211_check_scan: active scan, append, nojoin, once
+wlan0: cache hot; ic_lastscan=2147224270, scanvalid=60000, ticks=2147234384
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: ieee80211_swscan_check_scan: scan_end returned 0
+wlan0: ieee80211_swscan_start_scan_locked: active scan, duration 2147483647 mindwell 0 maxdwell 0, desired mode 11ng, append, nojoin, once
+wlan0: scan set 1g, 6g, 11g, 7g, 13g, 2g, 3g, 4g, 5g, 8g, 9g, 10g, 12gwlan0:  dwell min 20ms max 200ms
+lkpi_ic_scan_start:4658: iwlwifi0 SCAN scan_flags 2<HW>
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xe/2484/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x48/5360/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x4c/5380/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x50/5400/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x54/5420/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x58/5440/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x5c/5460/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x90/5720/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb1/5885/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb5/5905/0]
+lkpi_ic_scan_start:4878: iwlwifi0 SCAN Channel List (nchan=41):  36(5180) 40(5200) 44(5220) 48(5240) 52(5260) 56(5280) 60(5300) 64(5320) 68(5340) 96(5480) 100(5500) 104(5520) 108(5540) 112(5560) 116(5580) 120(5600) 124(5620) 128(5640) 132(5660) 136(5680) 140(5700) 149(5745) 153(5765) 157(5785) 161(5805) 165(5825) 169(5845) 173(5865) 1(2412) 2(2417) 3(2422) 4(2427) 5(2432) 6(2437) 7(2442) 8(2447) 9(2452) 10(2457) 11(2462) 12(2467) 13(2472)
+lkpi_ic_scan_start:4952: iwlwifi0 SCAN Starting HW_SCAN: scan_flags 3<RUNING,HW>, ie_len 96, n_ssids 1, n_chan 41, common_ie_len 0 [44, 52]
+wlan0: scan_curchan_task: loop start; scandone=0, scanstop=0, ss_iflags=0x2, ss_next=0, ss_last=13
+wlan0: scan_curchan_task: chan  44v ->   1g [active, dwell min 20ms max 200ms]
+lkpi_ic_set_channel:5217: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 1 nothing to do.
+lkpi_ic_scan_curchan:5128: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 1 maxdwell 200
+wlan0: scan_curchan_task: waiting
+linuxkpi_ieee80211_scan_completed:7439: iwlwifi0 SCAN scan_flags 3<RUNING,HW> info { 0, 3a:07:16:e6:87:54, aborted 0 }
+wlan0: ieee80211_scan_done: called
+wlan0: scan_curchan_task: loop start; scandone=1, scanstop=1, ss_iflags=0x20, ss_next=13, ss_last=13
+wlan0: scan_end: out
+lkpi_ic_scan_end:5073: iwlwifi0 SCAN scan_flags 2<HW>
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: scan_end: done, [ticks 2147235559, dwell min 20 scanend 4294718031]
+wlan0: scan_done: Dropping out of scan; ss_next=13, ss_last=13
+wlan0: notify scan done
+wlan0: ieee80211_scanreq: vap 0xfffffe013cafb010 iv_state 0x1 (SCAN) flags 0x20052 duration 0x7fffffff mindwell 0 maxdwell 0 nssid 1
+wlan0: ieee80211_check_scan: active scan, append, nojoin, once
+wlan0: cache hot; ic_lastscan=2147235559, scanvalid=60000, ticks=2147240561
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: ieee80211_swscan_check_scan: scan_end returned 0
+wlan0: ieee80211_swscan_start_scan_locked: active scan, duration 2147483647 mindwell 0 maxdwell 0, desired mode 11ng, append, nojoin, once
+wlan0: scan set 1g, 6g, 11g, 7g, 13g, 2g, 3g, 4g, 5g, 8g, 9g, 10g, 12gwlan0:  dwell min 20ms max 200ms
+lkpi_ic_scan_start:4658: iwlwifi0 SCAN scan_flags 2<HW>
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xe/2484/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x48/5360/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x4c/5380/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x50/5400/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x54/5420/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x58/5440/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x5c/5460/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x90/5720/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb1/5885/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb5/5905/0]
+lkpi_ic_scan_start:4878: iwlwifi0 SCAN Channel List (nchan=41):  36(5180) 40(5200) 44(5220) 48(5240) 52(5260) 56(5280) 60(5300) 64(5320) 68(5340) 96(5480) 100(5500) 104(5520) 108(5540) 112(5560) 116(5580) 120(5600) 124(5620) 128(5640) 132(5660) 136(5680) 140(5700) 149(5745) 153(5765) 157(5785) 161(5805) 165(5825) 169(5845) 173(5865) 1(2412) 2(2417) 3(2422) 4(2427) 5(2432) 6(2437) 7(2442) 8(2447) 9(2452) 10(2457) 11(2462) 12(2467) 13(2472)
+lkpi_ic_scan_start:4952: iwlwifi0 SCAN Starting HW_SCAN: scan_flags 3<RUNING,HW>, ie_len 96, n_ssids 1, n_chan 41, common_ie_len 0 [44, 52]
+wlan0: scan_curchan_task: loop start; scandone=0, scanstop=0, ss_iflags=0x2, ss_next=0, ss_last=13
+wlan0: scan_curchan_task: chan  44v ->   1g [active, dwell min 20ms max 200ms]
+lkpi_ic_set_channel:5217: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 1 nothing to do.
+lkpi_ic_scan_curchan:5128: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 1 maxdwell 200
+wlan0: scan_curchan_task: waiting
+linuxkpi_ieee80211_scan_completed:7439: iwlwifi0 SCAN scan_flags 3<RUNING,HW> info { 0, 3a:07:16:e6:87:54, aborted 0 }
+wlan0: ieee80211_scan_done: called
+wlan0: scan_curchan_task: loop start; scandone=1, scanstop=1, ss_iflags=0x20, ss_next=13, ss_last=13
+wlan0: scan_end: out
+lkpi_ic_scan_end:5073: iwlwifi0 SCAN scan_flags 2<HW>
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: scan_end: done, [ticks 2147241736, dwell min 20 scanend 4294724208]
+wlan0: scan_done: Dropping out of scan; ss_next=13, ss_last=13
+wlan0: notify scan done
+wlan0: ieee80211_scanreq: vap 0xfffffe013cafb010 iv_state 0x1 (SCAN) flags 0x20052 duration 0x7fffffff mindwell 0 maxdwell 0 nssid 1
+wlan0: ieee80211_check_scan: active scan, append, nojoin, once
+wlan0: cache hot; ic_lastscan=2147241736, scanvalid=60000, ticks=2147246758
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: ieee80211_swscan_check_scan: scan_end returned 0
+wlan0: ieee80211_swscan_start_scan_locked: active scan, duration 2147483647 mindwell 0 maxdwell 0, desired mode 11ng, append, nojoin, once
+wlan0: scan set 1g, 6g, 11g, 7g, 13g, 2g, 3g, 4g, 5g, 8g, 9g, 10g, 12gwlan0:  dwell min 20ms max 200ms
+lkpi_ic_scan_start:4658: iwlwifi0 SCAN scan_flags 2<HW>
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xe/2484/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x48/5360/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x4c/5380/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x50/5400/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x54/5420/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x58/5440/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x5c/5460/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x90/5720/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb1/5885/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb5/5905/0]
+lkpi_ic_scan_start:4878: iwlwifi0 SCAN Channel List (nchan=41):  36(5180) 40(5200) 44(5220) 48(5240) 52(5260) 56(5280) 60(5300) 64(5320) 68(5340) 96(5480) 100(5500) 104(5520) 108(5540) 112(5560) 116(5580) 120(5600) 124(5620) 128(5640) 132(5660) 136(5680) 140(5700) 149(5745) 153(5765) 157(5785) 161(5805) 165(5825) 169(5845) 173(5865) 1(2412) 2(2417) 3(2422) 4(2427) 5(2432) 6(2437) 7(2442) 8(2447) 9(2452) 10(2457) 11(2462) 12(2467) 13(2472)
+lkpi_ic_scan_start:4952: iwlwifi0 SCAN Starting HW_SCAN: scan_flags 3<RUNING,HW>, ie_len 96, n_ssids 1, n_chan 41, common_ie_len 0 [44, 52]
+wlan0: scan_curchan_task: loop start; scandone=0, scanstop=0, ss_iflags=0x2, ss_next=0, ss_last=13
+wlan0: scan_curchan_task: chan  44v ->   1g [active, dwell min 20ms max 200ms]
+lkpi_ic_set_channel:5217: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 1 nothing to do.
+lkpi_ic_scan_curchan:5128: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 1 maxdwell 200
+wlan0: scan_curchan_task: waiting
+linuxkpi_ieee80211_scan_completed:7439: iwlwifi0 SCAN scan_flags 3<RUNING,HW> info { 0, 3a:07:16:e6:87:54, aborted 0 }
+wlan0: ieee80211_scan_done: called
+wlan0: scan_curchan_task: loop start; scandone=1, scanstop=1, ss_iflags=0x20, ss_next=13, ss_last=13
+wlan0: scan_end: out
+lkpi_ic_scan_end:5073: iwlwifi0 SCAN scan_flags 2<HW>
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: scan_end: done, [ticks 2147247933, dwell min 20 scanend 4294730405]
+wlan0: scan_done: Dropping out of scan; ss_next=13, ss_last=13
+wlan0: notify scan done
+wlan0: ieee80211_scanreq: vap 0xfffffe013cafb010 iv_state 0x1 (SCAN) flags 0x20052 duration 0x7fffffff mindwell 0 maxdwell 0 nssid 1
+wlan0: ieee80211_check_scan: active scan, append, nojoin, once
+wlan0: cache hot; ic_lastscan=2147247933, scanvalid=60000, ticks=2147252934
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: ieee80211_swscan_check_scan: scan_end returned 0
+wlan0: ieee80211_swscan_start_scan_locked: active scan, duration 2147483647 mindwell 0 maxdwell 0, desired mode 11ng, append, nojoin, once
+wlan0: scan set 1g, 6g, 11g, 7g, 13g, 2g, 3g, 4g, 5g, 8g, 9g, 10g, 12gwlan0:  dwell min 20ms max 200ms
+lkpi_ic_scan_start:4658: iwlwifi0 SCAN scan_flags 2<HW>
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xe/2484/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x48/5360/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x4c/5380/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x50/5400/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x54/5420/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x58/5440/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x5c/5460/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x90/5720/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb1/5885/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb5/5905/0]
+lkpi_ic_scan_start:4878: iwlwifi0 SCAN Channel List (nchan=41):  36(5180) 40(5200) 44(5220) 48(5240) 52(5260) 56(5280) 60(5300) 64(5320) 68(5340) 96(5480) 100(5500) 104(5520) 108(5540) 112(5560) 116(5580) 120(5600) 124(5620) 128(5640) 132(5660) 136(5680) 140(5700) 149(5745) 153(5765) 157(5785) 161(5805) 165(5825) 169(5845) 173(5865) 1(2412) 2(2417) 3(2422) 4(2427) 5(2432) 6(2437) 7(2442) 8(2447) 9(2452) 10(2457) 11(2462) 12(2467) 13(2472)
+lkpi_ic_scan_start:4952: iwlwifi0 SCAN Starting HW_SCAN: scan_flags 3<RUNING,HW>, ie_len 96, n_ssids 1, n_chan 41, common_ie_len 0 [44, 52]
+wlan0: scan_curchan_task: loop start; scandone=0, scanstop=0, ss_iflags=0x2, ss_next=0, ss_last=13
+wlan0: scan_curchan_task: chan  44v ->   1g [active, dwell min 20ms max 200ms]
+lkpi_ic_set_channel:5217: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 1 nothing to do.
+lkpi_ic_scan_curchan:5128: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 1 maxdwell 200
+wlan0: scan_curchan_task: waiting
+lkpi_rx_log_beacon:7771: iwlwifi0 SCAN Beacon: scan_flags 3<RUNING,HW>, band 5Ghz freq 5540 chan 108  len 340 { 0x0080 000000 ff:ff:ff:ff:ff:ff 3a:07:16:e6:87:50 3a:07:16:e6:87:50 0x8ef0 11566877245444 120 0x1111 SSID 'Freebox-2AE167' }
+TRACE-RX: linuxkpi_ieee80211_rx: RXCB: 370846191355 360216362 360238703, 100<MACTIME_PLCP_START>, 5540, 0, 0, 0 band 1, 3 { -83 -89 0 0 }, -83, 0 0 0 0 0 0 0
+[3a:07:16:e6:87:50] new beacon on chan 108 (bss chan 108) "Freebox-2AE167" rssi 26
+[3a:07:16:e6:87:50] caps 0x1111 bintval 120 erp 0x0 country [FR  36-43,23 100-110,30]
+wlan0: ieee80211_swscan_add_scan: chan   1g min dwell met (2147253492 > 2147252955)
+lkpi_ic_scan_mindwell:5146: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 1 mindwell 20
+linuxkpi_ieee80211_scan_completed:7439: iwlwifi0 SCAN scan_flags 3<RUNING,HW> info { 0, 3a:07:16:e6:87:54, aborted 0 }
+wlan0: ieee80211_scan_done: called
+wlan0: scan_curchan_task: loop start; scandone=1, scanstop=1, ss_iflags=0x21, ss_next=13, ss_last=13
+wlan0: scan_end: out
+lkpi_ic_scan_end:5073: iwlwifi0 SCAN scan_flags 2<HW>
+wlan0:  macaddr          bssid         chan  rssi  rate flag  wep  essid
+ - 3a:07:16:e6:87:50 3a:07:16:e6:87:50  108!  +26  54M   ess  wep  "Freebox-2AE167"!
+wlan0: scan_end: done, [ticks 2147253699, dwell min 20 scanend 4294736581]
+wlan0: scan_done: Dropping out of scan; ss_next=13, ss_last=13
+wlan0: notify scan done
+wlan0: [3a:07:16:e6:87:50] station assoc via MLME
+wlan0: ieee80211_new_state_locked:2750: starting state update SCAN -> SCAN (AUTH)
+wlan0: ieee80211_new_state_locked: SCAN -> AUTH (arg 192) (nrunning 0 nscanning 0)
+wlan0: ieee80211_newstate_cb:2566: running state update SCAN -> AUTH (1)
+wlan0: ieee80211_newstate_cb: SCAN -> AUTH arg 192
+lkpi_stop_hw_scan:2063: iwlwifi0 SCAN scan_flags 2<HW>
+wlan0: sta_newstate: SCAN -> AUTH (192)
+wlan0: ni 0xfffffe0103c08000 vap 0xfffffe013cafb010 mode STA state AUTH m 0xfffff80049805e00 status 1
+wlan0: ni 0xfffffe0103c08000 mode STA state AUTH arg 0x2 status 1
+wlan0: vap 0xfffffe013cafb010 mode STA state AUTH flags 0x202400 & 0x80
+wlan0: ieee80211_new_state_locked:2750: starting state update AUTH -> AUTH (SCAN)
+wlan0: ieee80211_new_state_locked: AUTH -> SCAN (arg 1) (nrunning 0 nscanning 0)
+wlan0: ieee80211_newstate_cb:2566: running state update AUTH -> SCAN (1)
+wlan0: ieee80211_newstate_cb: AUTH -> SCAN arg 1
+wlan0: sta_newstate: AUTH -> SCAN (1)
+wlan0: ieee80211_swscan_cancel_scan: called; F_SCAN=0, vap=match, signal=0
+wlan0: [3a:07:16:e6:87:50] ieee80211_scan_assoc_fail: reason 1
+wlan0: [3a:07:16:e6:87:50] sta_assoc_fail: reason 1 fails 1
+wlan0: [3a:07:16:e6:87:50] station deauth via MLME (reason: 3 (sending STA is leaving/has left IBSS or ESS))
+wlan0: ieee80211_new_state_locked:2750: starting state update SCAN -> SCAN (INIT)
+wlan0: ieee80211_new_state_locked: SCAN -> INIT (arg 3) (nrunning 0 nscanning 0)
+wlan0: ieee80211_swscan_cancel_scan: called; F_SCAN=0, vap=match, signal=0
+wlan0: ieee80211_newstate_cb:2566: running state update SCAN -> INIT (1)
+wlan0: ieee80211_newstate_cb: SCAN -> INIT arg 3
+wlan0: sta_newstate: SCAN -> INIT (3)
+wlan0: ieee80211_swscan_cancel_scan: called; F_SCAN=0, vap=match, signal=0
+wlan0: ieee80211_scan_flush
+wlan0: ieee80211_scanreq: vap 0xfffffe013cafb010 iv_state 0 (INIT) flags 0x20052 duration 0x7fffffff mindwell 0 maxdwell 0 nssid 1
+wlan0: ieee80211_new_state_locked:2750: starting state update INIT -> INIT (SCAN)
+wlan0: ieee80211_new_state_locked: INIT -> SCAN (arg 0) (nrunning 0 nscanning 0)
+wlan0: ieee80211_newstate_cb:2566: running state update INIT -> SCAN (1)
+wlan0: ieee80211_newstate_cb: INIT -> SCAN arg 0
+wlan0: sta_newstate: INIT -> SCAN (0)
+wlan0: ieee80211_swscan_cancel_scan: called; F_SCAN=0, vap=match, signal=0
+wlan0: ieee80211_check_scan: active scan, append, nojoin, once
+wlan0: cache hot; ic_lastscan=2147253699, scanvalid=60000, ticks=2147263945
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: ieee80211_swscan_check_scan: scan_end returned 0
+wlan0: ieee80211_swscan_start_scan_locked: active scan, duration 2147483647 mindwell 0 maxdwell 0, desired mode 11ng, append, nojoin, once
+wlan0: scan set 1g, 6g, 11g, 7g, 13g, 2g, 3g, 4g, 5g, 8g, 9g, 10g, 12gwlan0:  dwell min 20ms max 200ms
+lkpi_ic_scan_start:4658: iwlwifi0 SCAN scan_flags 2<HW>
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xe/2484/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x48/5360/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x4c/5380/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x50/5400/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x54/5420/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x58/5440/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x5c/5460/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x90/5720/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb1/5885/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb5/5905/0]
+lkpi_ic_scan_start:4878: iwlwifi0 SCAN Channel List (nchan=41):  36(5180) 40(5200) 44(5220) 48(5240) 52(5260) 56(5280) 60(5300) 64(5320) 68(5340) 96(5480) 100(5500) 104(5520) 108(5540) 112(5560) 116(5580) 120(5600) 124(5620) 128(5640) 132(5660) 136(5680) 140(5700) 149(5745) 153(5765) 157(5785) 161(5805) 165(5825) 169(5845) 173(5865) 1(2412) 2(2417) 3(2422) 4(2427) 5(2432) 6(2437) 7(2442) 8(2447) 9(2452) 10(2457) 11(2462) 12(2467) 13(2472)
+lkpi_ic_scan_start:4952: iwlwifi0 SCAN Starting HW_SCAN: scan_flags 3<RUNING,HW>, ie_len 96, n_ssids 1, n_chan 41, common_ie_len 0 [44, 52]
+wlan0: scan_curchan_task: loop start; scandone=0, scanstop=0, ss_iflags=0x2, ss_next=0, ss_last=13
+wlan0: scan_curchan_task: chan 108v ->   1g [active, dwell min 20ms max 200ms]
+lkpi_ic_set_channel:5217: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 1 nothing to do.
+lkpi_ic_scan_curchan:5128: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 1 maxdwell 200
+wlan0: scan_curchan_task: waiting
+linuxkpi_ieee80211_scan_completed:7439: iwlwifi0 SCAN scan_flags 3<RUNING,HW> info { 0, 3a:07:16:e6:87:50, aborted 0 }
+wlan0: ieee80211_scan_done: called
+wlan0: scan_curchan_task: loop start; scandone=1, scanstop=1, ss_iflags=0x20, ss_next=13, ss_last=13
+wlan0: scan_end: out
+lkpi_ic_scan_end:5073: iwlwifi0 SCAN scan_flags 2<HW>
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: scan_end: done, [ticks 2147265983, dwell min 20 scanend 4294747592]
+wlan0: scan_done: Dropping out of scan; ss_next=13, ss_last=13
+wlan0: notify scan done

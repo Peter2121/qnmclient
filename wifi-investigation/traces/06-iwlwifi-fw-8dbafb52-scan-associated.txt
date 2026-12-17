@@ -1,0 +1,25 @@
+lkpi_ic_scan_start:4658: iwlwifi0 SCAN scan_flags 2<HW>
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 2Ghz [0xe/2484/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x48/5360/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x4c/5380/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x50/5400/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x54/5420/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x58/5440/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x5c/5460/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0x90/5720/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb1/5885/0]
+lkpi_scan_chan:4636: iwlwifi0 SCAN Skipping !active chan on band 5Ghz [0xb5/5905/0]
+lkpi_ic_scan_start:4878: iwlwifi0 SCAN Channel List (nchan=41):  36(5180) 40(5200) 44(5220) 48(5240) 52(5260) 56(5280) 60(5300) 64(5320) 68(5340) 96(5480) 100(5500) 104(5520) 108(5540) 112(5560) 116(5580) 120(5600) 124(5620) 128(5640) 132(5660) 136(5680) 140(5700) 149(5745) 153(5765) 157(5785) 161(5805) 165(5825) 169(5845) 173(5865) 1(2412) 2(2417) 3(2422) 4(2427) 5(2432) 6(2437) 7(2442) 8(2447) 9(2452) 10(2457) 11(2462) 12(2467) 13(2472)
+lkpi_ic_scan_start:4952: iwlwifi0 SCAN Starting HW_SCAN: scan_flags 3<RUNING,HW>, ie_len 96, n_ssids 1, n_chan 41, common_ie_len 0 [44, 52]
+iwlwifi0: 101206 2147184306 iwl_mvm_scan_6ghz_passive_scan IWL_DL_SCAN 6GHz passive scan: associated
+iwlwifi0: 101206 2147184306 iwl_mvm_mei_limited_scan IWL_DL_SCAN mei_limited_scan: no connection info
+iwlwifi0: 101206 2147184306 iwl_mvm_scan_umac_fill_general_p_v12 IWL_DL_SCAN General: flags=0xc2, flags2=0x0
+iwlwifi0: 101206 2147184307 _iwl_mvm_single_scan_start IWL_DL_SCAN Scan request send success: type=1, uid=0
+lkpi_ic_set_channel:5217: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 1 nothing to do.
+lkpi_ic_scan_curchan:5128: iwlwifi0 SCAN scan_flags 3<RUNING,HW> chan 1 maxdwell 200
+iwlwifi0: 100046 2147186240 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: uid=0 type=1, status=completed, EBS=successful
+iwlwifi0: 100046 2147186240 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: scan_status=0x1
+iwlwifi0: 100046 2147186240 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: line=0, iter=0, elapsed time=0
+linuxkpi_ieee80211_scan_completed:7439: iwlwifi0 SCAN scan_flags 3<RUNING,HW> info { 0, 3a:07:16:e6:87:54, aborted 0 }
+iwlwifi0: 100046 2147186240 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: after update: scan_status=0x0
+lkpi_ic_scan_end:5073: iwlwifi0 SCAN scan_flags 2<HW>

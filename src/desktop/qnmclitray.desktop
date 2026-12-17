@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Name=qnmclient Network Tray
+Exec=qnmclitray
+TryExec=qnmclitray
+Terminal=false
+Type=Application
+Icon=network-wireless
+Categories=Utility;
+GenericName=Network Device Notifications

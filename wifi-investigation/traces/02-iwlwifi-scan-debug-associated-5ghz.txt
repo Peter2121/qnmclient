@@ -1,0 +1,22 @@
+iwlwifi0: 101202 2156328885 iwl_mvm_scan_6ghz_passive_scan IWL_DL_SCAN 6GHz passive scan: associated
+iwlwifi0: 101202 2156328885 iwl_mvm_mei_limited_scan IWL_DL_SCAN mei_limited_scan: no connection info
+iwlwifi0: 101202 2156328885 iwl_mvm_scan_umac_fill_general_p_v12 IWL_DL_SCAN General: flags=0xc2, flags2=0x0
+iwlwifi0: 101202 2156328886 _iwl_mvm_single_scan_start IWL_DL_SCAN Scan request send success: type=1, uid=0
+iwlwifi0: 100043 2156329381 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: uid=0 type=1, status=completed, EBS=inactive
+iwlwifi0: 100043 2156329381 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: scan_status=0x1
+iwlwifi0: 100043 2156329381 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: line=0, iter=0, elapsed time=0
+iwlwifi0: 100043 2156329381 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: after update: scan_status=0x0
+iwlwifi0: 100044 2156330028 iwl_mvm_config_scan IWL_DL_SCAN Sending UMAC scan config
+iwlwifi0: 100044 2156330581 iwl_mvm_config_scan IWL_DL_SCAN Sending UMAC scan config
+iwlwifi0: 100048 2156332206 iwl_mvm_config_scan IWL_DL_SCAN Sending UMAC scan config
+iwlwifi0: 100044 2156333072 iwl_mvm_config_scan IWL_DL_SCAN Sending UMAC scan config
+iwlwifi0: 101202 2156334389 iwl_mvm_scan_6ghz_passive_scan IWL_DL_SCAN 6GHz passive scan: associated
+iwlwifi0: 101202 2156334389 iwl_mvm_mei_limited_scan IWL_DL_SCAN mei_limited_scan: no connection info
+iwlwifi0: 101202 2156334389 iwl_mvm_scan_umac_fill_general_p_v12 IWL_DL_SCAN General: flags=0xc2, flags2=0x0
+iwlwifi0: 101202 2156334390 _iwl_mvm_single_scan_start IWL_DL_SCAN Scan request send success: type=1, uid=0
+iwlwifi0: 100043 2156335131 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: uid=0 type=1, status=completed, EBS=successful
+iwlwifi0: 100043 2156335131 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: scan_status=0x1
+iwlwifi0: 100043 2156335131 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: line=0, iter=0, elapsed time=0
+iwlwifi0: 100043 2156335131 iwl_mvm_rx_umac_scan_complete_notif IWL_DL_SCAN Scan completed: after update: scan_status=0x0
+iwlwifi0: 100048 2156335761 iwl_mvm_config_scan IWL_DL_SCAN Sending UMAC scan config
+iwlwifi0: 100048 2156336892 iwl_mvm_config_scan IWL_DL_SCAN Sending UMAC scan config

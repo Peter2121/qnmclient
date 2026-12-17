@@ -1,0 +1,219 @@
+wlan0: ieee80211_scanreq: vap 0xfffff807517c8000 iv_state 0x5 (RUN) flags 0x13 duration 0x7fffffff mindwell 0 maxdwell 0 nssid 1
+wlan0: ieee80211_swscan_start_scan_locked: active scan, duration 2147483647 mindwell 0 maxdwell 0, desired mode auto, append, nopick, once
+wlan0: scan set 1g, 6g, 11g, 7g, 36a, 40a, 44a, 48a, 2g, 3g, 4g, 5g, 8g, 9g, 10g, 149a, 153a, 157a, 161a, 165awlan0:  dwell min 20ms max 200ms
+wlan0: scan_curchan_task: loop start; scandone=0, scanstop=0, ss_iflags=0x2, ss_next=0, ss_last=20
+wlan0: scan_curchan_task: chan  11n ->   1g [active, dwell min 20ms max 200ms]
+wlan0: scan_curchan_task: waiting
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -122
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+wlan0: ieee80211_swscan_add_scan: chan  11n min dwell met (2188079236 > 18446744071602663537)
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -122
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -122
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+[3a:07:16:e6:87:54] new probe_resp on chan 11 (bss chan 11) "ppp-rrr" rssi -122
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+[3a:07:16:e6:87:54] new probe_resp on chan 11 (bss chan 11) "ppp-rrr" rssi -122
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -122
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -122
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -122
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -122
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -122
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -122
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -122
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -122
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -122
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+[3a:07:16:e6:87:50] new probe_resp on chan 44 (bss chan 44) "Freebox-2AE167" rssi -122
+[3a:07:16:e6:87:50] caps 0x1111 bintval 120 erp 0x0 country [FR  36-43,23 100-110,30]
+wlan0: ieee80211_scan_done: called
+wlan0: scan_curchan_task: loop start; scandone=1, scanstop=1, ss_iflags=0x21, ss_next=20, ss_last=20
+wlan0: scan_end: out
+wlan0: sta_pick_bss: nopick; return 1
+wlan0: scan_end: done, [ticks 2188080746, dwell min 20 scanend 40595547]
+wlan0: scan_done: Dropping out of scan; ss_next=20, ss_last=20
+wlan0: notify scan done
+wlan0: [3a:07:16:e6:87:54] station deauth via MLME (reason: 3 (sending STA is leaving/has left IBSS or ESS))
+wlan0: ieee80211_new_state_locked:2750: starting state update RUN -> RUN (INIT)
+wlan0: ieee80211_new_state_locked: RUN -> INIT (arg 3) (nrunning 0 nscanning 0)
+wlan0: ieee80211_swscan_cancel_scan: called; F_SCAN=0, vap=match, signal=0
+wlan0: ieee80211_newstate_cb:2566: running state update RUN -> INIT (1)
+wlan0: ieee80211_newstate_cb: RUN -> INIT arg 3
+wlan0: [3a:07:16:e6:87:50] station assoc via MLME
+wlan0: ieee80211_new_state_locked:2740: RUN -> AUTH (INIT) transition discarded
+wlan0: sta_newstate: RUN -> INIT (3)
+wlan0: ieee80211_swscan_cancel_scan: called; F_SCAN=0, vap=match, signal=0
+wlan0: ieee80211_scan_flush
+wlan0: link state changed to DOWN
+wlan0: ieee80211_scanreq: vap 0xfffff807517c8000 iv_state 0 (INIT) flags 0x10013 duration 0x7fffffff mindwell 0 maxdwell 0 nssid 1
+wlan0: ieee80211_new_state_locked:2750: starting state update INIT -> INIT (SCAN)
+wlan0: ieee80211_new_state_locked: INIT -> SCAN (arg 0) (nrunning 0 nscanning 0)
+wlan0: ieee80211_newstate_cb:2566: running state update INIT -> SCAN (1)
+wlan0: ieee80211_newstate_cb: INIT -> SCAN arg 0
+wlan0: sta_newstate: INIT -> SCAN (0)
+wlan0: ieee80211_swscan_cancel_scan: called; F_SCAN=0, vap=match, signal=0
+wlan0: ieee80211_check_scan: active scan, append, nopick, once
+wlan0: cache hot; ic_lastscan=-2106886550, scanvalid=60000, ticks=-2106886248
+wlan0: sta_pick_bss: nopick; return 1
+wlan0: ieee80211_swscan_check_scan: scan_end returned 1
+wlan0: notify scan done
+wlan0: [50:2f:9b:36:d6:cf] station deauth via MLME (reason: 3 (sending STA is leaving/has left IBSS or ESS))
+wlan0: ieee80211_new_state_locked:2750: starting state update SCAN -> SCAN (INIT)
+wlan0: ieee80211_new_state_locked: SCAN -> INIT (arg 3) (nrunning 0 nscanning 0)
+wlan0: ieee80211_swscan_cancel_scan: called; F_SCAN=0, vap=match, signal=0
+wlan0: ieee80211_newstate_cb:2566: running state update SCAN -> INIT (1)
+wlan0: ieee80211_newstate_cb: SCAN -> INIT arg 3
+wlan0: sta_newstate: SCAN -> INIT (3)
+wlan0: ieee80211_swscan_cancel_scan: called; F_SCAN=0, vap=match, signal=0
+wlan0: ieee80211_scan_flush
+wlan0: ieee80211_scanreq: vap 0xfffff807517c8000 iv_state 0 (INIT) flags 0x20052 duration 0x7fffffff mindwell 0 maxdwell 0 nssid 1
+wlan0: ieee80211_new_state_locked:2750: starting state update INIT -> INIT (SCAN)
+wlan0: ieee80211_new_state_locked: INIT -> SCAN (arg 0) (nrunning 0 nscanning 0)
+wlan0: ieee80211_newstate_cb:2566: running state update INIT -> SCAN (1)
+wlan0: ieee80211_newstate_cb: INIT -> SCAN arg 0
+wlan0: sta_newstate: INIT -> SCAN (0)
+wlan0: ieee80211_swscan_cancel_scan: called; F_SCAN=0, vap=match, signal=0
+wlan0: ieee80211_check_scan: active scan, append, nojoin, once
+wlan0: cache hot; ic_lastscan=-2106886550, scanvalid=60000, ticks=-2106881539
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: ieee80211_swscan_check_scan: scan_end returned 0
+wlan0: ieee80211_swscan_start_scan_locked: active scan, duration 2147483647 mindwell 0 maxdwell 0, desired mode auto, append, nojoin, once
+wlan0: scan set 1g, 6g, 11g, 7g, 36a, 40a, 44a, 48a, 2g, 3g, 4g, 5g, 8g, 9g, 10g, 149a, 153a, 157a, 161a, 165awlan0:  dwell min 20ms max 200ms
+wlan0: scan_curchan_task: loop start; scandone=0, scanstop=0, ss_iflags=0x2, ss_next=0, ss_last=20
+wlan0: scan_curchan_task: chan  44v ->   1g [active, dwell min 20ms max 200ms]
+wlan0: scan_curchan_task: waiting
+wlan0: ieee80211_scan_done: called
+wlan0: scan_curchan_task: loop start; scandone=1, scanstop=1, ss_iflags=0x20, ss_next=20, ss_last=20
+wlan0: scan_end: out
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: scan_end: done, [ticks 2188086509, dwell min 20 scanend 40602109]
+wlan0: scan_done: Dropping out of scan; ss_next=20, ss_last=20
+wlan0: notify scan done
+wlan0: ieee80211_scanreq: vap 0xfffff807517c8000 iv_state 0x1 (SCAN) flags 0x20052 duration 0x7fffffff mindwell 0 maxdwell 0 nssid 1
+wlan0: ieee80211_check_scan: active scan, append, nojoin, once
+wlan0: cache hot; ic_lastscan=-2106880787, scanvalid=60000, ticks=-2106880433
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: ieee80211_swscan_check_scan: scan_end returned 0
+wlan0: ieee80211_swscan_start_scan_locked: active scan, duration 2147483647 mindwell 0 maxdwell 0, desired mode auto, append, nojoin, once
+wlan0: scan set 1g, 6g, 11g, 7g, 36a, 40a, 44a, 48a, 2g, 3g, 4g, 5g, 8g, 9g, 10g, 149a, 153a, 157a, 161a, 165awlan0:  dwell min 20ms max 200ms
+wlan0: scan_curchan_task: loop start; scandone=0, scanstop=0, ss_iflags=0x2, ss_next=0, ss_last=20
+wlan0: scan_curchan_task: chan  44v ->   1g [active, dwell min 20ms max 200ms]
+wlan0: scan_curchan_task: waiting
+wlan0: ieee80211_scan_done: called
+wlan0: scan_curchan_task: loop start; scandone=1, scanstop=1, ss_iflags=0x20, ss_next=20, ss_last=20
+wlan0: scan_end: out
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: scan_end: done, [ticks 2188087564, dwell min 20 scanend 40603214]
+wlan0: scan_done: Dropping out of scan; ss_next=20, ss_last=20
+wlan0: notify scan done
+wlan0: ieee80211_scanreq: vap 0xfffff807517c8000 iv_state 0x1 (SCAN) flags 0x20052 duration 0x7fffffff mindwell 0 maxdwell 0 nssid 1
+wlan0: ieee80211_check_scan: active scan, append, nojoin, once
+wlan0: cache hot; ic_lastscan=-2106879732, scanvalid=60000, ticks=-2106874723
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: ieee80211_swscan_check_scan: scan_end returned 0
+wlan0: ieee80211_swscan_start_scan_locked: active scan, duration 2147483647 mindwell 0 maxdwell 0, desired mode auto, append, nojoin, once
+wlan0: scan set 1g, 6g, 11g, 7g, 36a, 40a, 44a, 48a, 2g, 3g, 4g, 5g, 8g, 9g, 10g, 149a, 153a, 157a, 161a, 165awlan0:  dwell min 20ms max 200ms
+wlan0: scan_curchan_task: loop start; scandone=0, scanstop=0, ss_iflags=0x2, ss_next=0, ss_last=20
+wlan0: scan_curchan_task: chan  44v ->   1g [active, dwell min 20ms max 200ms]
+wlan0: scan_curchan_task: waiting
+wlan0: ieee80211_scan_done: called
+wlan0: scan_curchan_task: loop start; scandone=1, scanstop=1, ss_iflags=0x20, ss_next=20, ss_last=20
+wlan0: scan_end: out
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: scan_end: done, [ticks 2188093296, dwell min 20 scanend 40608924]
+wlan0: scan_done: Dropping out of scan; ss_next=20, ss_last=20
+wlan0: notify scan done
+wlan0: ieee80211_scanreq: vap 0xfffff807517c8000 iv_state 0x1 (SCAN) flags 0x20052 duration 0x7fffffff mindwell 0 maxdwell 0 nssid 1
+wlan0: ieee80211_check_scan: active scan, append, nojoin, once
+wlan0: cache hot; ic_lastscan=-2106874000, scanvalid=60000, ticks=-2106868997
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: ieee80211_swscan_check_scan: scan_end returned 0
+wlan0: ieee80211_swscan_start_scan_locked: active scan, duration 2147483647 mindwell 0 maxdwell 0, desired mode auto, append, nojoin, once
+wlan0: scan set 1g, 6g, 11g, 7g, 36a, 40a, 44a, 48a, 2g, 3g, 4g, 5g, 8g, 9g, 10g, 149a, 153a, 157a, 161a, 165awlan0:  dwell min 20ms max 200ms
+wlan0: scan_curchan_task: loop start; scandone=0, scanstop=0, ss_iflags=0x2, ss_next=0, ss_last=20
+wlan0: scan_curchan_task: chan  44v ->   1g [active, dwell min 20ms max 200ms]
+wlan0: scan_curchan_task: waiting
+wlan0: ieee80211_scan_done: called
+wlan0: scan_curchan_task: loop start; scandone=1, scanstop=1, ss_iflags=0x20, ss_next=20, ss_last=20
+wlan0: scan_end: out
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: scan_end: done, [ticks 2188099009, dwell min 20 scanend 40614650]
+wlan0: scan_done: Dropping out of scan; ss_next=20, ss_last=20
+wlan0: notify scan done
+wlan0: ieee80211_scanreq: vap 0xfffff807517c8000 iv_state 0x1 (SCAN) flags 0x20052 duration 0x7fffffff mindwell 0 maxdwell 0 nssid 1
+wlan0: ieee80211_check_scan: active scan, append, nojoin, once
+wlan0: cache hot; ic_lastscan=-2106868287, scanvalid=60000, ticks=-2106863274
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: ieee80211_swscan_check_scan: scan_end returned 0
+wlan0: ieee80211_swscan_start_scan_locked: active scan, duration 2147483647 mindwell 0 maxdwell 0, desired mode auto, append, nojoin, once
+wlan0: scan set 1g, 6g, 11g, 7g, 36a, 40a, 44a, 48a, 2g, 3g, 4g, 5g, 8g, 9g, 10g, 149a, 153a, 157a, 161a, 165awlan0:  dwell min 20ms max 200ms
+wlan0: scan_curchan_task: loop start; scandone=0, scanstop=0, ss_iflags=0x2, ss_next=0, ss_last=20
+wlan0: scan_curchan_task: chan  44v ->   1g [active, dwell min 20ms max 200ms]
+wlan0: scan_curchan_task: waiting
+wlan0: ieee80211_scan_done: called
+wlan0: scan_curchan_task: loop start; scandone=1, scanstop=1, ss_iflags=0x20, ss_next=20, ss_last=20
+wlan0: scan_end: out
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: scan_end: done, [ticks 2188104732, dwell min 20 scanend 40620373]
+wlan0: scan_done: Dropping out of scan; ss_next=20, ss_last=20
+wlan0: notify scan done
+wlan0: ieee80211_scanreq: vap 0xfffff807517c8000 iv_state 0x1 (SCAN) flags 0x20052 duration 0x7fffffff mindwell 0 maxdwell 0 nssid 1
+wlan0: ieee80211_check_scan: active scan, append, nojoin, once
+wlan0: cache hot; ic_lastscan=-2106862564, scanvalid=60000, ticks=-2106857546
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: ieee80211_swscan_check_scan: scan_end returned 0
+wlan0: ieee80211_swscan_start_scan_locked: active scan, duration 2147483647 mindwell 0 maxdwell 0, desired mode auto, append, nojoin, once
+wlan0: scan set 1g, 6g, 11g, 7g, 36a, 40a, 44a, 48a, 2g, 3g, 4g, 5g, 8g, 9g, 10g, 149a, 153a, 157a, 161a, 165awlan0:  dwell min 20ms max 200ms
+wlan0: scan_curchan_task: loop start; scandone=0, scanstop=0, ss_iflags=0x2, ss_next=0, ss_last=20
+wlan0: scan_curchan_task: chan  44v ->   1g [active, dwell min 20ms max 200ms]
+wlan0: scan_curchan_task: waiting
+wlan0: ieee80211_scan_done: called
+wlan0: scan_curchan_task: loop start; scandone=1, scanstop=1, ss_iflags=0x20, ss_next=20, ss_last=20
+wlan0: scan_end: out
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: scan_end: done, [ticks 2188110460, dwell min 20 scanend 40626101]
+wlan0: scan_done: Dropping out of scan; ss_next=20, ss_last=20
+wlan0: notify scan done
+wlan0: ieee80211_scanreq: vap 0xfffff807517c8000 iv_state 0x1 (SCAN) flags 0x20052 duration 0x7fffffff mindwell 0 maxdwell 0 nssid 1
+wlan0: ieee80211_check_scan: active scan, append, nojoin, once
+wlan0: cache hot; ic_lastscan=-2106856836, scanvalid=60000, ticks=-2106851834
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: ieee80211_swscan_check_scan: scan_end returned 0
+wlan0: ieee80211_swscan_start_scan_locked: active scan, duration 2147483647 mindwell 0 maxdwell 0, desired mode auto, append, nojoin, once
+wlan0: scan set 1g, 6g, 11g, 7g, 36a, 40a, 44a, 48a, 2g, 3g, 4g, 5g, 8g, 9g, 10g, 149a, 153a, 157a, 161a, 165awlan0:  dwell min 20ms max 200ms
+wlan0: scan_curchan_task: loop start; scandone=0, scanstop=0, ss_iflags=0x2, ss_next=0, ss_last=20
+wlan0: scan_curchan_task: chan  44v ->   1g [active, dwell min 20ms max 200ms]
+wlan0: scan_curchan_task: waiting
+wlan0: ieee80211_scan_done: called
+wlan0: scan_curchan_task: loop start; scandone=1, scanstop=1, ss_iflags=0x20, ss_next=20, ss_last=20
+wlan0: scan_end: out
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: scan_end: done, [ticks 2188116172, dwell min 20 scanend 40631813]
+wlan0: scan_done: Dropping out of scan; ss_next=20, ss_last=20
+wlan0: notify scan done
+wlan0: ieee80211_scanreq: vap 0xfffff807517c8000 iv_state 0x1 (SCAN) flags 0x20052 duration 0x7fffffff mindwell 0 maxdwell 0 nssid 1
+wlan0: ieee80211_check_scan: active scan, append, nojoin, once
+wlan0: cache hot; ic_lastscan=-2106851124, scanvalid=60000, ticks=-2106846117
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: ieee80211_swscan_check_scan: scan_end returned 0
+wlan0: ieee80211_swscan_start_scan_locked: active scan, duration 2147483647 mindwell 0 maxdwell 0, desired mode auto, append, nojoin, once
+wlan0: scan set 1g, 6g, 11g, 7g, 36a, 40a, 44a, 48a, 2g, 3g, 4g, 5g, 8g, 9g, 10g, 149a, 153a, 157a, 161a, 165awlan0:  dwell min 20ms max 200ms
+wlan0: scan_curchan_task: loop start; scandone=0, scanstop=0, ss_iflags=0x2, ss_next=0, ss_last=20
+wlan0: scan_curchan_task: chan  44v ->   1g [active, dwell min 20ms max 200ms]
+wlan0: scan_curchan_task: waiting
+wlan0: ieee80211_scan_done: called
+wlan0: scan_curchan_task: loop start; scandone=1, scanstop=1, ss_iflags=0x20, ss_next=20, ss_last=20
+wlan0: scan_end: out
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: scan_end: done, [ticks 2188121889, dwell min 20 scanend 40637530]
+wlan0: scan_done: Dropping out of scan; ss_next=20, ss_last=20
+wlan0: notify scan done

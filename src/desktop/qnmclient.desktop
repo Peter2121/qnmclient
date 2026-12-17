@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Name=Network Manager
+Exec=qnmclient
+TryExec=qnmclient
+Terminal=false
+Type=Application
+Icon=network-wired
+Categories=Utility;
+GenericName=Manage Network Devices

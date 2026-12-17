@@ -1,0 +1,73 @@
+--- a/sys/compat/linuxkpi/common/src/linux_80211.c	2026-12-09 12:25:43.169912000 +0100
++++ b/sys/compat/linuxkpi/common/src/linux_80211.c	2026-12-09 12:25:57.194849000 +0100
+@@ -4713,6 +4713,7 @@
+ 		struct cfg80211_scan_6ghz_params *s6gp;
+ 		size_t chan_len, nchan, ssids_len, s6ghzlen;
+ 		int band, i, ssid_count, common_ie_len;
++		bool add_wildcard;
+ #ifndef LKPI_80211_USE_SCANLIST
+ 		int n;
+ #endif
+@@ -4721,6 +4722,22 @@
+ 		bool running;
+ 
+ 		ssid_count = min(ss->ss_nssid, hw->wiphy->max_scan_ssids);
++		/*
++		 * For an active scan net80211 also sends broadcast probe
++		 * requests unless IEEE80211_SCAN_NOBCAST is set.  With hw_scan
++		 * the driver needs an explicit wildcard (zero-length) SSID for
++		 * that; with n_ssids == 0 drivers like iwlwifi do a passive
++		 * scan (cfg80211 semantics).
++		 */
++		add_wildcard = (ss->ss_flags & IEEE80211_SCAN_ACTIVE) != 0 &&
++		    (ss->ss_flags & IEEE80211_SCAN_NOBCAST) == 0 &&
++		    ssid_count < hw->wiphy->max_scan_ssids;
++		for (i = 0; add_wildcard && i < ssid_count; i++) {
++			if (ss->ss_ssid[i].len == 0)
++				add_wildcard = false;	/* already in the list */
++		}
++		if (add_wildcard)
++			ssid_count++;
+ 		ssids_len = ssid_count * sizeof(*ssids);
+ 		s6ghzlen = 0 * (sizeof(*s6gp));			/* XXX-BZ */
+ 
+@@ -4895,6 +4912,12 @@
+ 			ssids = (struct cfg80211_ssid *)lc;
+ 			hw_req->req.ssids = ssids;
+ 			for (i = 0; i < ssid_count; i++) {
++				if (i >= ss->ss_nssid) {
++					/* Wildcard SSID added above. */
++					ssids->ssid_len = 0;
++					ssids++;
++					continue;
++				}
+ 				ssids->ssid_len = ss->ss_ssid[i].len;
+ 				memcpy(ssids->ssid, ss->ss_ssid[i].ssid,
+ 				    ss->ss_ssid[i].len);
+@@ -7529,7 +7552,7 @@
+ 	struct ieee80211_supported_band *supband;
+ 	struct rate_info rxrate;
+ 	int i;
+-	uint8_t rssi;
++	int rssi;
+ 
+ 	memset(&rxrate, 0, sizeof(rxrate));
+ 	memset(rx_stats, 0, sizeof(*rx_stats));
+@@ -7546,6 +7569,17 @@
+ 	 * the current noise floor (see comment in ieee80211_node.h).
+ 	 */
+ 	rssi -= rx_stats->c_nf;
++	/*
++	 * c_rssi is an int8_t in .5 dB units, so the SNR must stay within
++	 * 0..63.  A signal stronger than about -32 dBm (with the fixed
++	 * -96 dBm noise floor above) used to wrap to a negative value,
++	 * which IEEE80211_RSSI_LPF() then ignores: strong APs showed up
++	 * with an RSSI of 0.  A signal below the noise floor (e.g. the
++	 * S8_MIN iwlwifi reports without energy values) used to wrap to a
++	 * large positive value.
++	 */
++	rssi = MAX(rssi, 0);
++	rssi = MIN(rssi, INT8_MAX / 2);
+ 	if (rssip != NULL)
+ 		*rssip = rssi;
+ 	rx_stats->c_rssi = rssi * 2;

@@ -1,0 +1,126 @@
+wlan0: ieee80211_scanreq: vap 0xfffff807517c8000 iv_state 0x5 (RUN) flags 0x13 duration 0x7fffffff mindwell 0 maxdwell 0 nssid 1
+wlan0: ieee80211_swscan_start_scan_locked: active scan, duration 2147483647 mindwell 0 maxdwell 0, desired mode auto, append, nopick, once
+wlan0: scan set 1g, 6g, 11g, 7g, 36a, 40a, 44a, 48a, 2g, 3g, 4g, 5g, 8g, 9g, 10g, 149a, 153a, 157a, 161a, 165awlan0:  dwell min 20ms max 200ms
+wlan0: scan_curchan_task: loop start; scandone=0, scanstop=0, ss_iflags=0x2, ss_next=0, ss_last=20
+wlan0: scan_curchan_task: chan  44v ->   1g [active, dwell min 20ms max 200ms]
+wlan0: scan_curchan_task: waiting
+[3a:07:16:e6:87:50] new beacon on chan 44 (bss chan 44) "Freebox-2AE167" rssi -122
+[3a:07:16:e6:87:50] caps 0x1111 bintval 120 erp 0x0 country [FR  36-43,23 100-110,30]
+wlan0: ieee80211_swscan_add_scan: chan  44v min dwell met (2187228780 > 18446744071601813052)
+[3a:07:16:e6:87:50] new beacon on chan 44 (bss chan 44) "Freebox-2AE167" rssi -122
+[3a:07:16:e6:87:50] caps 0x1111 bintval 120 erp 0x0 country [FR  36-43,23 100-110,30]
+[3a:07:16:e6:87:50] new beacon on chan 44 (bss chan 44) "Freebox-2AE167" rssi -122
+[3a:07:16:e6:87:50] caps 0x1111 bintval 120 erp 0x0 country [FR  36-43,23 100-110,30]
+[3a:07:16:e6:87:54] new probe_resp on chan 11 (bss chan 11) "ppp-rrr" rssi -122
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+[3a:07:16:e6:87:54] new probe_resp on chan 11 (bss chan 11) "ppp-rrr" rssi -122
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+[3a:07:16:e6:87:50] new beacon on chan 44 (bss chan 44) "Freebox-2AE167" rssi -122
+[3a:07:16:e6:87:50] caps 0x1111 bintval 120 erp 0x0 country [FR  36-43,23 100-110,30]
+[3a:07:16:e6:87:50] new beacon on chan 44 (bss chan 44) "Freebox-2AE167" rssi -122
+[3a:07:16:e6:87:50] caps 0x1111 bintval 120 erp 0x0 country [FR  36-43,23 100-110,30]
+[3a:07:16:e6:87:50] new beacon on chan 44 (bss chan 44) "Freebox-2AE167" rssi -122
+[3a:07:16:e6:87:50] caps 0x1111 bintval 120 erp 0x0 country [FR  36-43,23 100-110,30]
+[3a:07:16:e6:87:50] new beacon on chan 44 (bss chan 44) "Freebox-2AE167" rssi -122
+[3a:07:16:e6:87:50] caps 0x1111 bintval 120 erp 0x0 country [FR  36-43,23 100-110,30]
+[3a:07:16:e6:87:50] new beacon on chan 44 (bss chan 44) "Freebox-2AE167" rssi -122
+[3a:07:16:e6:87:50] caps 0x1111 bintval 120 erp 0x0 country [FR  36-43,23 100-110,30]
+[3a:07:16:e6:87:50] new probe_resp on chan 44 (bss chan 44) "Freebox-2AE167" rssi -122
+[3a:07:16:e6:87:50] caps 0x1111 bintval 120 erp 0x0 country [FR  36-43,23 100-110,30]
+[3a:07:16:e6:87:50] new beacon on chan 44 (bss chan 44) "Freebox-2AE167" rssi -122
+[3a:07:16:e6:87:50] caps 0x1111 bintval 120 erp 0x0 country [FR  36-43,23 100-110,30]
+[3a:07:16:e6:87:50] new beacon on chan 44 (bss chan 44) "Freebox-2AE167" rssi -122
+[3a:07:16:e6:87:50] caps 0x1111 bintval 120 erp 0x0 country [FR  36-43,23 100-110,30]
+[3a:07:16:e6:87:50] new beacon on chan 44 (bss chan 44) "Freebox-2AE167" rssi -122
+[3a:07:16:e6:87:50] caps 0x1111 bintval 120 erp 0x0 country [FR  36-43,23 100-110,30]
+wlan0: ieee80211_scan_done: called
+wlan0: scan_curchan_task: loop start; scandone=1, scanstop=1, ss_iflags=0x21, ss_next=20, ss_last=20
+wlan0: scan_end: out
+wlan0: sta_pick_bss: nopick; return 1
+wlan0: scan_end: done, [ticks 2187230265, dwell min 20 scanend 39745062]
+wlan0: scan_done: Dropping out of scan; ss_next=20, ss_last=20
+wlan0: notify scan done
+wlan0: [3a:07:16:e6:87:50] station deauth via MLME (reason: 3 (sending STA is leaving/has left IBSS or ESS))
+wlan0: ieee80211_new_state_locked:2750: starting state update RUN -> RUN (INIT)
+wlan0: ieee80211_new_state_locked: RUN -> INIT (arg 3) (nrunning 0 nscanning 0)
+wlan0: ieee80211_swscan_cancel_scan: called; F_SCAN=0, vap=match, signal=0
+wlan0: ieee80211_newstate_cb:2566: running state update RUN -> INIT (1)
+wlan0: ieee80211_newstate_cb: RUN -> INIT arg 3
+wlan0: [3a:07:16:e6:87:54] station assoc via MLME
+wlan0: ieee80211_new_state_locked:2740: RUN -> AUTH (INIT) transition discarded
+wlan0: sta_newstate: RUN -> INIT (3)
+wlan0: ieee80211_swscan_cancel_scan: called; F_SCAN=0, vap=match, signal=0
+wlan0: ieee80211_scan_flush
+wlan0: link state changed to DOWN
+wlan0: ieee80211_scanreq: vap 0xfffff807517c8000 iv_state 0 (INIT) flags 0x13 duration 0x7fffffff mindwell 0 maxdwell 0 nssid 1
+wlan0: ieee80211_new_state_locked:2750: starting state update INIT -> INIT (SCAN)
+wlan0: ieee80211_new_state_locked: INIT -> SCAN (arg 0) (nrunning 0 nscanning 0)
+wlan0: ieee80211_newstate_cb:2566: running state update INIT -> SCAN (1)
+wlan0: ieee80211_newstate_cb: INIT -> SCAN arg 0
+wlan0: sta_newstate: INIT -> SCAN (0)
+wlan0: ieee80211_swscan_cancel_scan: called; F_SCAN=0, vap=match, signal=0
+wlan0: ieee80211_check_scan: active scan, append, nopick, once
+wlan0: cache hot; ic_lastscan=-2107737031, scanvalid=60000, ticks=-2107736730
+wlan0: sta_pick_bss: nopick; return 1
+wlan0: ieee80211_swscan_check_scan: scan_end returned 1
+wlan0: notify scan done
+wlan0: [50:2f:9b:36:d6:cf] station deauth via MLME (reason: 3 (sending STA is leaving/has left IBSS or ESS))
+wlan0: ieee80211_new_state_locked:2750: starting state update SCAN -> SCAN (INIT)
+wlan0: ieee80211_new_state_locked: SCAN -> INIT (arg 3) (nrunning 0 nscanning 0)
+wlan0: ieee80211_swscan_cancel_scan: called; F_SCAN=0, vap=match, signal=0
+wlan0: ieee80211_newstate_cb:2566: running state update SCAN -> INIT (1)
+wlan0: ieee80211_newstate_cb: SCAN -> INIT arg 3
+wlan0: sta_newstate: SCAN -> INIT (3)
+wlan0: ieee80211_swscan_cancel_scan: called; F_SCAN=0, vap=match, signal=0
+wlan0: ieee80211_scan_flush
+wlan0: ieee80211_scanreq: vap 0xfffff807517c8000 iv_state 0 (INIT) flags 0x20052 duration 0x7fffffff mindwell 0 maxdwell 0 nssid 1
+wlan0: ieee80211_new_state_locked:2750: starting state update INIT -> INIT (SCAN)
+wlan0: ieee80211_new_state_locked: INIT -> SCAN (arg 0) (nrunning 0 nscanning 0)
+wlan0: ieee80211_newstate_cb:2566: running state update INIT -> SCAN (1)
+wlan0: ieee80211_newstate_cb: INIT -> SCAN arg 0
+wlan0: sta_newstate: INIT -> SCAN (0)
+wlan0: ieee80211_swscan_cancel_scan: called; F_SCAN=0, vap=match, signal=0
+wlan0: ieee80211_check_scan: active scan, append, nojoin, once
+wlan0: cache hot; ic_lastscan=-2107737031, scanvalid=60000, ticks=-2107731985
+wlan0: sta_pick_bss: no scan candidate, join=1, return 0
+wlan0: ieee80211_swscan_check_scan: scan_end returned 0
+wlan0: ieee80211_swscan_start_scan_locked: active scan, duration 2147483647 mindwell 0 maxdwell 0, desired mode auto, append, nojoin, once
+wlan0: scan set 1g, 6g, 11g, 7g, 36a, 40a, 44a, 48a, 2g, 3g, 4g, 5g, 8g, 9g, 10g, 149a, 153a, 157a, 161a, 165awlan0:  dwell min 20ms max 200ms
+wlan0: scan_curchan_task: loop start; scandone=0, scanstop=0, ss_iflags=0x2, ss_next=0, ss_last=20
+wlan0: scan_curchan_task: chan  11n ->   1g [active, dwell min 20ms max 200ms]
+wlan0: scan_curchan_task: waiting
+[3a:07:16:e6:87:54] new beacon on chan 11 (bss chan 11) "ppp-rrr" rssi -122
+[3a:07:16:e6:87:54] caps 0x1411 bintval 120 erp 0x104
+wlan0: ieee80211_swscan_add_scan: chan  11n min dwell met (2187235540 > 18446744071601819652)
+wlan0: ieee80211_scan_done: called
+wlan0: scan_curchan_task: loop start; scandone=1, scanstop=1, ss_iflags=0x21, ss_next=20, ss_last=20
+wlan0: scan_end: out
+wlan0:  macaddr          bssid         chan  rssi  rate flag  wep  essid
+ - 3a:07:16:e6:87:54 3a:07:16:e6:87:54   11    +1! 54M   ess  wep  "ppp-rrr"!
+wlan0: scan_end: done, [ticks 2187236619, dwell min 20 scanend 39751662]
+wlan0: scan_done: Dropping out of scan; ss_next=20, ss_last=20
+wlan0: notify scan done
+wlan0: [3a:07:16:e6:87:54] station assoc via MLME
+wlan0: ieee80211_new_state_locked:2750: starting state update SCAN -> SCAN (AUTH)
+wlan0: ieee80211_new_state_locked: SCAN -> AUTH (arg 192) (nrunning 0 nscanning 0)
+wlan0: ieee80211_newstate_cb:2566: running state update SCAN -> AUTH (1)
+wlan0: ieee80211_newstate_cb: SCAN -> AUTH arg 192
+wlan0: sta_newstate: SCAN -> AUTH (192)
+wlan0: ni 0xfffffe014eb5d000 vap 0xfffff807517c8000 mode STA state AUTH m 0xfffff8006a274000 status 0
+wlan0: ni 0xfffffe014eb5d000 mode STA state AUTH arg 0x2 status 0
+wlan0: ieee80211_new_state_locked:2750: starting state update AUTH -> AUTH (ASSOC)
+wlan0: ieee80211_new_state_locked: AUTH -> ASSOC (arg 0) (nrunning 0 nscanning 0)
+wlan0: ieee80211_newstate_cb:2566: running state update AUTH -> ASSOC (1)
+wlan0: ieee80211_newstate_cb: AUTH -> ASSOC arg 0
+wlan0: sta_newstate: AUTH -> ASSOC (0)
+wlan0: ieee80211_swscan_cancel_scan: called; F_SCAN=0, vap=match, signal=0
+wlan0: ni 0xfffffe014eb5d000 vap 0xfffff807517c8000 mode STA state ASSOC m 0xfffff804e97e7000 status 0
+wlan0: ni 0xfffffe014eb5d000 mode STA state ASSOC arg 0x3 status 0
+wlan0: ieee80211_new_state_locked:2750: starting state update ASSOC -> ASSOC (RUN)
+wlan0: ieee80211_new_state_locked: ASSOC -> RUN (arg 16) (nrunning 0 nscanning 0)
+wlan0: ieee80211_newstate_cb:2566: running state update ASSOC -> RUN (1)
+wlan0: ieee80211_newstate_cb: ASSOC -> RUN arg 16
+wlan0: sta_newstate: ASSOC -> RUN (16)
+wlan0: ieee80211_swscan_cancel_scan: called; F_SCAN=0, vap=match, signal=0
+wlan0: [3a:07:16:e6:87:54] ieee80211_scan_assoc_success
+wlan0: link state changed to UP

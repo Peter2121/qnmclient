@@ -1,0 +1,536 @@
+/***************************************************************************
+ *   Copyright (C) 2007 by Kris Moore   *
+ *   kris@trueos.com   *
+ *                                                                         *
+ *   Permission is hereby granted, free of charge, to any person obtaining *
+ *   a copy of this software and associated documentation files (the       *
+ *   "Software"), to deal in the Software without restriction, including   *
+ *   without limitation the rights to use, copy, modify, merge, publish,   *
+ *   distribute, sublicense, and/or sell copies of the Software, and to    *
+ *   permit persons to whom the Software is furnished to do so, subject to *
+ *   the following conditions:                                             *
+ *                                                                         *
+ *   The above copyright notice and this permission notice shall be        *
+ *   included in all copies or substantial portions of the Software.       *
+ *                                                                         *
+ *   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,       *
+ *   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF    *
+ *   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. *
+ *   IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR     *
+ *   OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, *
+ *   ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR *
+ *   OTHER DEALINGS IN THE SOFTWARE.                                       *
+ ***************************************************************************/
+
+#include <iostream>
+#include <QCheckBox>
+//#include <QDesktopWidget>
+#include <QFile>
+#include <QGroupBox>
+#include <QLabel>
+#include <QLineEdit>
+#include <QMessageBox>
+#include <QPushButton>
+#include <QTabWidget>
+#include <QTextStream>
+#include <QTimer>
+#include <QTranslator>
+#include "../Utils/utils.h"
+#include "ethernetconfig.h"
+#include "ui_ethernetconfig.h"
+#include "ethernetconfigdata.h"
+
+#include "ipv4addrinput.h"
+#include "ui_ipv4addrinput.h"
+
+using namespace std;
+
+ethernetconfig::ethernetconfig() : QDialog()
+{
+nmd_status = new NMDaemonCheckStatus();
+setupUi(this);
+IsMain = false;
+changedUpDown = false;
+runningConfigData = nullptr;
+dialogConfigData = nullptr;
+}
+
+ethernetconfig::~ethernetconfig()
+{
+    nmd_status->StopMonitoring();
+    delete nmd_status;
+}
+
+void ethernetconfig::slot_close()
+{
+    if(IsMain)
+      exit(0);
+    else
+      this->close();
+}
+
+
+void ethernetconfig::slot_apply()
+{
+    bool action = false;
+    bool action_disable_interface = false;
+    bool validate_input = true;
+    dialogConfigData = std::make_unique<EthernetConfigData>(this);
+    if(!dialogConfigData->isInitialized)
+        return;
+    if(runningConfigData==nullptr) {
+        qDebug() << "slot_apply: runningConfigData is null";
+        return;
+    }
+    if(dialogConfigData == runningConfigData)
+        return;
+
+//    QString ifConfigLine;
+    std::unique_ptr<QVector<QString>> ipv4_jail_addresses = std::make_unique<QVector<QString>>(0);
+
+    if ( !buttonApply->isEnabled() )
+        return;
+
+    if( dialogConfigData->isUpAndRunning != runningConfigData->isUpAndRunning )
+    {
+        if(dialogConfigData->isUpAndRunning)
+        {
+            nmd_status->EnableInterface(DeviceName);
+            // TODO: check if the interface is wireless and send signal to start periodic network scan
+        }
+        else
+        {
+            nmd_status->DisableInterface(DeviceName);
+            action_disable_interface = true;
+            // TODO: check if the interface is wireless and send signal to stop periodic network scan
+        }
+        action = true;
+    }
+
+    // Apply IPv4 aliases
+    auto ui_aliases = dialogConfigData->ipv4Aliases;
+    auto if_aliases = runningConfigData->ipv4Aliases;
+    std::unique_ptr<QVector<QString>> aliases_to_add = std::make_unique<QVector<QString>>(0);
+    std::unique_ptr<QVector<QString>> aliases_to_remove = std::make_unique<QVector<QString>>(0);
+    foreach(const QString alias, *ui_aliases)
+    {
+        if(!if_aliases->contains(alias))
+            aliases_to_add->push_back(alias);
+    }
+    foreach(const QString alias, *if_aliases)
+    {
+        if(!ui_aliases->contains(alias))
+            aliases_to_remove->push_back(alias);
+    }
+    foreach(const QString alias, *aliases_to_add)
+    {
+        qDebug() << "Adding alias " << alias;
+        nmd_status->AddIPv4Address(DeviceName, alias.split("/").value(0).trimmed(), alias.split("/").value(1).trimmed());
+        action = true;
+    }
+    foreach(const QString alias, *aliases_to_remove)
+    {
+        qDebug() << "Removing alias " << alias;
+        nmd_status->RemoveIPv4Address(DeviceName, alias.split("/").value(0).trimmed(), alias.split("/").value(1).trimmed());
+        if(dialogConfigData->isUpAndRunning)
+            nmd_status->EnableInterface(DeviceName);
+        action = true;
+    }
+
+    // Manage static IPv4 address
+    if( (dialogConfigData->isIpv4Static != runningConfigData->isIpv4Static) ||
+        (dialogConfigData->ipv4Address != runningConfigData->ipv4Address) ||
+        (dialogConfigData->ipv4Mask != runningConfigData->ipv4Mask) ||
+        (dialogConfigData->ipv4Gateway != runningConfigData->ipv4Gateway) )
+    {
+        if(dialogConfigData->isIpv4Static)
+        {
+            validate_input = true;
+            if ( lineIP->text() == "..." || lineNetmask->text() == "..." )
+            {
+                QMessageBox::information( this, tr("Missing Fields"),
+                    tr("You must enter an IP and Netmask to continue!\n") );
+                validate_input = false;
+            }
+            if ( ! Utils::validateIPv4(lineIP->text() ) )
+            {
+                QMessageBox::warning( this, tr("Warning"),
+                    tr("IP Address is out of range! (") + lineIP->text() + tr(") Fields must be between 0-255.") );
+                validate_input = false;
+            }
+            if ( ! Utils::validateIPv4(lineNetmask->text() ) )
+            {
+                QMessageBox::warning( this, tr("Warning"),
+                    tr("Netmask is out of range! (") + lineNetmask->text() + tr(") Fields must be between 0-255.") );
+                validate_input = false;
+            }
+            if( validate_input && nmd_status->SetIPv4Address(DeviceName, lineIP->text(), lineNetmask->text()) )
+            {
+                action = true;
+            }
+            if(lineGateway->text() != "...")
+            {
+                if( Utils::validateIPv4(lineGateway->text()) )
+                {
+                    if( nmd_status->SetDefaultGateway4(lineGateway->text()) )
+                    {
+                        action = true;
+                    }
+                }
+                else
+                {
+                    QMessageBox::warning( this, tr("Warning"),
+                        tr("Default Gateway Address is out of range! (") + lineGateway->text() + tr(") Fields must be between 0-255.") );
+                }
+            }
+        }
+        else if (!action_disable_interface)
+        {
+            if(nmd_status->EnableDhcp4(DeviceName))
+                action = true;
+        }
+    }
+    if ( checkIPv6Enable->isChecked() ) {
+       // Get rid of the ifconfig line for the ipv6 interface
+       // Remove old deprecated syntax as well:
+       //Utils::setConfFileValue( "/etc/rc.conf", "ipv6_ifconfig_" + DeviceName + "=", "", -1);
+       //Utils::setConfFileValue( "/etc/rc.conf", "ifconfig_" + DeviceName + "_ipv6=", "", -1);
+       // Set accept_rtadv
+       //Utils::setConfFileValue( "/etc/rc.conf", "ifconfig_" + DeviceName + "_ipv6=", "ifconfig_" + DeviceName + "_ipv6=\"inet6 accept_rtadv\"", -1);
+    } else {
+       // Set static address and disbale accept_rtadv.  This means someone will also have to set
+       // the default gateway which currently is configured form the advanced tab.  This should
+       // move here or all should move to a dedicated IPv6 tab like "General" is IPv4ish.
+       /*
+       if (lineIPv6Address->text() != "") {
+            QString tmp = lineIPv6Address->text();
+            if (!tmp.contains(QRegExp("^inet6 "))) {
+                tmp.prepend("inet6 ");
+            }
+
+          //Utils::setConfFileValue( "/etc/rc.conf", "ifconfig_" + DeviceName + "_ipv6=", "ifconfig_" + DeviceName + "_ipv6=\"" + tmp + " -accept_rtadv\"", -1);
+       }
+       */
+    }
+
+   //Utils::setConfFileValue( "/etc/rc.conf", "ifconfig_" + DeviceName + "=", "ifconfig_" + DeviceName + "=\"" + ifConfigLine + "\"", -1);
+
+    if(action)
+    {
+        buttonApply->setEnabled(false);
+        emit configUpdated();
+    }
+    auto result = QMessageBox::question(this, "Modify startup configuration?",
+                                        "Do you want to apply this configuration at startup?");
+    if(result==QMessageBox::Yes)
+        nmd_status->SetRcConfEthernet(dialogConfigData.get());
+}
+
+void ethernetconfig::slotIPCheckbox()
+{
+   // Done, now set the apply button to on
+   buttonApply->setEnabled(true);
+}
+
+void ethernetconfig::programInit()
+{
+   // See if we need to enable / disable the IP setup
+   //slotIPCheckbox();
+   // Done, now set the apply button to on
+   buttonApply->setEnabled(false);
+
+   if(DeviceName.isEmpty())
+   {
+       qDebug() << "Device name not set!";
+       return;
+   }
+
+   // Connect our buttons / slots
+   connect(buttonClose, SIGNAL(clicked()), this, SLOT(slot_close()) );
+   connect(buttonApply, SIGNAL(clicked()), this, SLOT(slot_apply()) );
+   connect(btnRemoveAlias, SIGNAL(clicked()), this, SLOT(slotRemoveAlias()) );
+   connect(btnAddAlias, SIGNAL(clicked()), this, SLOT(slotAddAlias()) );
+   connect(checkDisableNetwork, SIGNAL(clicked()), this, SLOT(slotDisableCheck()) );
+   connect(groupStatic, SIGNAL(clicked()), this, SLOT(slotIPCheckbox()) );
+   connect(groupWPAE, SIGNAL(clicked()), this, SLOT(slotIPCheckbox()) );
+   connect(buttonOK, SIGNAL(clicked()), this, SLOT(slotOK()) );
+   connect(checkMAC, SIGNAL(clicked()), this, SLOT(slotMacClicked()) );
+   connect(lineIP, SIGNAL(textChanged(const QString &)), this, SLOT(slotCheckGlobalText() ) );
+   connect(lineNetmask, SIGNAL(textChanged(const QString &)), this, SLOT(slotCheckGlobalText() ) );
+   connect(lineGateway, SIGNAL(textChanged(const QString &)), this, SLOT(slotCheckGlobalText() ) );
+   connect(checkIPv6Enable, SIGNAL(clicked()), this, SLOT(slotIPv6clicked() ) );
+   connect(lineIPv6Address, SIGNAL(textChanged(const QString &)), this, SLOT(slotCheckGlobalText() ) );
+   connect(lineMAC, SIGNAL(textChanged(const QString &)), this, SLOT(slotCheckGlobalText() ) );
+   connect(pushWPAE, SIGNAL(clicked()), this, SLOT(slotConfigWPA()) );
+   connect(nmd_status, SIGNAL(ifStatusUpdated()), this, SLOT(slotFinishLoad()));
+   connect(nmd_status, SIGNAL(dataError(QString, QString)), this, SLOT(slotShowError(QString, QString)));
+   nmd_status->UpdateStatusJails();
+   nmd_status->UpdateStatusInterfaces();
+//   QTimer::singleShot(30,  this,  SLOT(loadInfo()));
+//   QTimer::singleShot(30,  this,  SLOT(slotFinishLoad()));
+}
+
+void ethernetconfig::setDevice(QString Device)
+{
+   
+   buttonApply->setEnabled(false);
+
+   DeviceName = Device;
+
+   this->setWindowTitle(DeviceName + " " + tr("configuration") );
+
+   // Connect the slot to load the values
+   //QTimer::singleShot(100,  this,  SLOT(slotFinishLoad()));
+}
+
+void ethernetconfig::slotDisableCheck()
+{
+  if ( checkDisableNetwork->isChecked() )
+  {
+	tabMainWidget->setEnabled(false);
+  } else {
+	tabMainWidget->setEnabled(true);
+  }
+   // Done, now set the apply button to on
+   buttonApply->setEnabled(true);
+   changedUpDown = true;
+}
+
+void ethernetconfig::slotOK()
+{
+  slot_apply();
+  slot_close();
+}
+
+void ethernetconfig::slotIPv6clicked()
+{
+	if ( checkIPv6Enable->isChecked() ) {
+		groupIPv6->setEnabled(false);
+	} else {
+		groupIPv6->setEnabled(true);
+	}
+
+   // Done, now set the apply button to on
+   buttonApply->setEnabled(true);
+}
+
+void ethernetconfig::slotMacClicked()
+{
+   if ( checkMAC->isChecked() ) {
+	groupMAC->setEnabled(false);
+   } else {
+	groupMAC->setEnabled(true);
+   }
+   // Done, now set the apply button to on
+   buttonApply->setEnabled(true);
+}
+void ethernetconfig::showInfo()
+{
+	tabMainWidget->setCurrentWidget( tabMainWidget->widget(2) );
+}
+
+void ethernetconfig::slotFinishLoad()
+{
+   /*
+   QString tmp, tmp2;
+   QJsonValue json_value;
+   QJsonObject json_object, json_obj;
+   QJsonArray json_array;
+   QString str_value,str_type;
+   QString dev;
+   */
+   // Start loading the device information
+   //   tmp = Utils::getConfFileValue( "/etc/rc.conf", "ifconfig_" + DeviceName + "=", 1 );
+
+   // Using WPAE config?
+   //if ( tmp.indexOf("WPA") != -1 )
+   //   groupWPAE->setChecked(true);
+
+   runningConfigData = std::make_unique<EthernetConfigData>(this, nmd_status);
+   if(!runningConfigData->isInitialized)
+       return;
+   textStatus->setText(runningConfigData->ifStatus);
+   textMedia->setText(runningConfigData->mediaStatus);
+
+   checkIPv6Enable->setChecked(true);   // TODO: Check it!!
+   groupIPv6->setEnabled(false);
+   if(runningConfigData->isIpv4Static)
+   {
+       groupStatic->setChecked(true);
+   }
+   else
+   {
+       groupStatic->setChecked(false);
+   }
+   if(runningConfigData->isUpAndRunning)
+   {
+       checkDisableNetwork->setChecked(false);
+       tabMainWidget->setEnabled(true);
+   }
+   else
+   {
+       checkDisableNetwork->setChecked(true);
+       tabMainWidget->setEnabled(false);
+   }
+   lineGateway->setText(runningConfigData->ipv4Gateway);
+   lineIP->setText(runningConfigData->ipv4Address);
+   lineNetmask->setText(runningConfigData->ipv4Mask);
+   textIP->setText(runningConfigData->ipv4Address+" / "+runningConfigData->ipv4Mask);
+   listAliases->clear();
+   foreach(const QString alias, *(runningConfigData->ipv4Aliases))
+   {
+       listAliases->addItem(alias);
+       textIP->setText(textIP->text()+"\n"+alias);
+   }
+   lineIPv6Address->setText(runningConfigData->ipv6Address);
+   textIPv6->setText(runningConfigData->ipv6Address);
+   lineMAC->setText(runningConfigData->macAddress);
+   textMac->setText(runningConfigData->macAddress);
+/*
+   if ( tmp.isEmpty() ) {
+      checkDisableNetwork->setChecked(true);
+      tabMainWidget->setEnabled(false);
+   } else if ( tmp.indexOf("DHCP") != -1 ) {
+
+      groupStatic->setChecked(false);
+      lineNetmask->setText("255.255.255.0");
+
+      // Look for the mac address change
+	if ( tmp.indexOf("ether") != -1 ) {
+		tmp2 = tmp;
+		tmp2 = tmp2.remove(0, tmp.indexOf("ether") + 6 );
+		//if ( tmp.indexOf(" ") != -1 ) {
+		//  tmp2.truncate(tmp.indexOf(" ") );
+		//}
+		lineMAC->setText(tmp2);
+		checkMAC->setChecked(false);
+		groupMAC->setEnabled(true);
+	} 
+
+   } else {
+        // Look for an IP configuration
+        groupStatic->setChecked(true);
+        tmp2 = tmp;
+
+
+       	tmp2 = tmp2.simplified(); 
+
+	// Remove any WPA line
+	tmp2.replace("WPA ", "");
+
+       	tmp2.truncate(tmp2.indexOf(" "));
+
+      	if ( ! tmp2.isEmpty())
+	{
+	   lineIP->setText(tmp2);
+
+	   // Look for the netmask
+	   if ( tmp.indexOf("netmask") != -1 ) {
+			tmp2 = tmp;
+			tmp2 = tmp2.simplified();
+			tmp2 = tmp2.remove(0, tmp.indexOf("netmask") + 8 );
+  			if ( tmp.indexOf("ether") != -1 ) {
+			tmp2.truncate(tmp.indexOf("ether") );
+			}
+			lineNetmask->setText(tmp2);
+		} else {
+		   lineNetmask->setText("255.255.255.0");
+		}
+
+		// Look for the mac address change
+		if ( tmp.indexOf("ether") != -1 ) {
+			tmp2 = tmp;
+			tmp2 = tmp2.remove(0, tmp.indexOf("ether") + 6 );
+                        tmp2 = tmp2.simplified();
+			lineMAC->setText(tmp2);
+			checkMAC->setChecked(false);
+			groupMAC->setEnabled(true);
+		} 
+
+	}
+   }
+*/
+/*
+  // Check for the IPv6 Configuration
+  // Start loading the device information
+   tmp = Utils::getConfFileValue( "/etc/rc.conf", "ifconfig_" + DeviceName + "_ipv6=", 1 );
+   if ( tmp.isEmpty() ) {
+	// Check for backward compat.
+	tmp = Utils::getConfFileValue( "/etc/rc.conf", "ipv6_ifconfig_" + DeviceName + "=", 1 );
+   }
+   if ( ! tmp.isEmpty() ) {
+	// remove the SLAAC default.
+	tmp.remove(QRegExp("inet6 "));
+        tmp.remove(QRegExp("accept_rtadv"));
+        tmp.remove(QRegExp("^\\s*"));
+        tmp.remove(QRegExp("\\s*$"));
+   }
+   if ( tmp.isEmpty() ) {
+        checkIPv6Enable->setChecked(true);
+   } else {
+	checkIPv6Enable->setChecked(false);
+	lineIPv6Address->setText(tmp);
+   }
+
+  slotIPv6clicked();
+*/
+
+  // Starts grabbing information for the info tab
+  //loadInfo();
+  buttonApply->setEnabled(false);
+}
+void ethernetconfig::slotCheckGlobalText()
+{
+  // Done, now set the apply button to off
+  buttonApply->setEnabled(true);
+}
+
+void ethernetconfig::slotConfigWPA()
+{
+   // Bring up the WPA-Enterprise config dialog
+   QProcess::execute("/usr/local/bin/qnmcliwifi", QStringList() << "wpaonly" << DeviceName);
+}
+
+void ethernetconfig::setIsMain(bool is_main)
+{
+    IsMain = is_main;
+}
+
+void ethernetconfig::slotRemoveAlias()
+{
+    QListWidgetItem *it = listAliases->currentItem();
+    listAliases->removeItemWidget(it);
+    delete it;
+    buttonApply->setEnabled(true);
+}
+
+void ethernetconfig::slotAddAlias()
+{
+    Ipv4addrinput *ain = new Ipv4addrinput();
+    const QString title = "Add IPv4 alias to " + DeviceName;
+    ain->setWindowTitle(title);
+    connect(ain, SIGNAL( saved(QString,QString) ), this, SLOT( slotAddAliasToList(QString,QString) ) );
+    ain->exec();
+}
+
+void ethernetconfig::slotAddAliasToList(QString addr, QString mask)
+{
+    QString str_value = addr + " / " + mask;
+    listAliases->addItem(str_value);
+    buttonApply->setEnabled(true);
+}
+
+std::shared_ptr<QVector<QString>> ethernetconfig::getIPv4AliasesFromUi()
+{
+    std::shared_ptr<QVector<QString>> ret_aliases = std::make_shared<QVector<QString>>(0);
+    for(int row = 0; row < listAliases->count(); row++)
+    {
+             ret_aliases->push_back(listAliases->item(row)->text());
+    }
+    return ret_aliases;
+}
+
+void ethernetconfig::slotShowError(QString source, QString message)
+{
+    QMessageBox::critical(this, "Error from "+source, message);
+}
